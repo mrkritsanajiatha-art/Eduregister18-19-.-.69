@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ตรวจสอบสถานะ | สมาพันธ์แพลตฟอร์มการศึกษาและอาชีพแห่งประเทศไทย</title>
+<meta name="description" content="ตรวจสอบสถานะการสมัครอบรมด้วยเบอร์โทรศัพท์ที่ลงทะเบียนไว้" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700;800&family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container inner">
+    <a href="index.html" class="brand"><span class="logo">ศ</span><span>สมาพันธ์การศึกษาและอาชีพฯ</span></a>
+    <nav class="nav">
+      <a href="index.html">หน้าแรก</a>
+      <a href="register.html">สมัครอบรม</a>
+      <a href="status.html" class="active">ตรวจสอบสถานะ</a>
+      <a href="contact.html">ติดต่อเรา</a>
+    </nav>
+    <button class="nav-toggle" aria-label="เมนู">☰</button>
+  </div>
+</header>
+
+<div class="container" style="max-width:640px; padding-top:48px; padding-bottom:80px;">
+  <div class="section-head">
+    <h2>ตรวจสอบสถานะการสมัคร</h2>
+    <p>กรอกเบอร์โทรศัพท์ที่ใช้ลงทะเบียนเพื่อตรวจสอบสถานะ</p>
+  </div>
+
+  <div class="card">
+    <form id="search-form" style="display:flex; gap:10px;">
+      <input class="input" id="phone-input" inputmode="numeric" maxlength="10" placeholder="กรอกเบอร์โทร 10 หลัก" required />
+      <button class="btn btn-primary" type="submit" id="search-btn">ค้นหา</button>
+    </form>
+    <div class="field-error" id="search-error"></div>
+  </div>
+
+  <div id="result-area" class="mt-6"></div>
+</div>
+
+<footer class="site-footer">
+  <div class="container footer-bottom">© 2026 สมาพันธ์แพลตฟอร์มการศึกษาและอาชีพแห่งประเทศไทย</div>
+</footer>
+
+<script type="module" src="js/status.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin Dashboard</title>
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container inner">
+    <div class="brand"><span class="logo">ศ</span><span>Admin Dashboard</span></div>
+    <div style="display:flex; align-items:center; gap:12px;">
+      <span class="muted" id="admin-email" style="font-size:.85rem;"></span>
+      <button class="btn btn-ghost btn-sm" id="logout-btn">ออกจากระบบ</button>
+    </div>
+  </div>
+</header>
+
+<div class="container" style="padding-top:28px; padding-bottom:80px;">
+
+  <div class="stat-grid">
+    <div class="card stat-card"><div class="num" id="stat-total">-</div><div class="lbl">ทั้งหมด</div></div>
+    <div class="card stat-card"><div class="num" id="stat-free">-</div><div class="lbl">Free</div></div>
+    <div class="card stat-card"><div class="num" id="stat-premium">-</div><div class="lbl">Premium</div></div>
+    <div class="card stat-card"><div class="num" id="stat-vip">-</div><div class="lbl">VIP</div></div>
+    <div class="card stat-card"><div class="num" id="stat-pending">-</div><div class="lbl">รอตรวจสอบ</div></div>
+    <div class="card stat-card"><div class="num" id="stat-approved">-</div><div class="lbl">อนุมัติแล้ว</div></div>
+  </div>
+
+  <div class="card mt-6">
+    <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
+      <input class="input" id="table-search" placeholder="ค้นหาชื่อ, เบอร์โทร, เลขทะเบียน..." style="max-width:320px;" />
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-outline btn-sm" id="refresh-btn">🔄 รีเฟรช</button>
+        <button class="btn btn-outline btn-sm" id="export-btn">📥 Export CSV</button>
+      </div>
+    </div>
+
+    <div class="filter-chips" id="filter-chips">
+      <span class="chip active" data-filter="all">ทั้งหมด</span>
+      <span class="chip" data-filter="free">Free</span>
+      <span class="chip" data-filter="premium">Premium</span>
+      <span class="chip" data-filter="vip">VIP</span>
+      <span class="chip" data-filter="Pending">รอตรวจสอบ</span>
+      <span class="chip" data-filter="Approved">อนุมัติแล้ว</span>
+      <span class="chip" data-filter="Rejected">ไม่อนุมัติ</span>
+    </div>
+
+    <div class="table-wrap mt-4">
+      <table class="data">
+        <thead>
+          <tr>
+            <th>เลขทะเบียน</th><th>ชื่อ-นามสกุล</th><th>เบอร์โทร</th>
+            <th>แพ็กเกจ</th><th>วันที่สมัคร</th><th>ชำระเงิน</th><th>สถานะ</th><th>การจัดการ</th>
+          </tr>
+        </thead>
+        <tbody id="table-body">
+          <tr><td colspan="8" class="text-center muted" style="padding:32px;">กำลังโหลดข้อมูล...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Slip / Detail Modal -->
+<div class="modal-backdrop" id="detail-modal">
+  <div class="modal">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+      <h3 id="modal-reg-id"></h3>
+      <button class="btn btn-ghost btn-sm" id="modal-close" aria-label="ปิดหน้าต่าง">✕</button>
+    </div>
+
+    <div id="modal-body" style="display:grid; gap:10px;"></div>
+
+    <div class="mt-4">
+      <img id="modal-slip-img" class="hidden" style="max-width:100%; border-radius:12px; border:1px solid var(--border);" />
+      <a id="modal-slip-link" target="_blank" class="btn btn-outline btn-sm mt-2 hidden">เปิดไฟล์สลิปใน Google Drive</a>
+    </div>
+
+    <div class="form-group mt-4">
+      <label>หมายเหตุ</label>
+      <textarea class="input" id="modal-remark" rows="2"></textarea>
+    </div>
+
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+      <button class="btn btn-success" id="modal-approve">✓ อนุมัติ</button>
+      <button class="btn btn-danger" id="modal-reject">✕ ไม่อนุมัติ</button>
+      <button class="btn btn-outline" id="modal-save-remark">บันทึกหมายเหตุ</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="../js/admin.js"></script>
+</body>
+</html>

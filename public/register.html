@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>สมัครอบรม | สมาพันธ์แพลตฟอร์มการศึกษาและอาชีพแห่งประเทศไทย</title>
+<meta name="description" content="สมัครเข้าร่วมอบรมออนไลน์ 5 ขั้นตอนง่าย ๆ เลือกแพ็กเกจ กรอกข้อมูล อัปโหลดสลิป และรับเลขทะเบียนทันที" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700;800&family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container inner">
+    <a href="index.html" class="brand"><span class="logo">ศ</span><span>สมาพันธ์การศึกษาและอาชีพฯ</span></a>
+    <nav class="nav">
+      <a href="index.html">หน้าแรก</a>
+      <a href="register.html" class="active">สมัครอบรม</a>
+      <a href="status.html">ตรวจสอบสถานะ</a>
+      <a href="contact.html">ติดต่อเรา</a>
+    </nav>
+    <button class="nav-toggle" aria-label="เมนู">☰</button>
+  </div>
+</header>
+
+<div class="container" style="max-width:760px; padding-top:32px; padding-bottom:100px;">
+
+  <div class="stepper" id="stepper">
+    <div class="step active" data-step="1"><div class="dot">1</div><div class="label">แพ็กเกจ</div></div>
+    <div class="step" data-step="2"><div class="dot">2</div><div class="label">ข้อมูลส่วนตัว</div></div>
+    <div class="step" data-step="3"><div class="dot">3</div><div class="label">ชำระเงิน</div></div>
+    <div class="step" data-step="4"><div class="dot">4</div><div class="label">ตรวจสอบ</div></div>
+    <div class="step" data-step="5"><div class="dot">5</div><div class="label">สำเร็จ</div></div>
+  </div>
+
+  <!-- STEP 1: Package -->
+  <section class="panel" id="panel-1">
+    <div class="section-head" style="margin-bottom:24px;">
+      <h2>เลือกแพ็กเกจ</h2>
+    </div>
+    <div class="pricing-grid">
+      <div class="card pricing-card" data-pkg="free">
+        <span class="select-mark">✓</span>
+        <h3>Free</h3>
+        <div class="price">0 <span class="unit">บาท</span></div>
+        <ul><li>รับชมผ่าน Facebook Live</li><li>เอกสารพื้นฐาน</li></ul>
+      </div>
+      <div class="card pricing-card popular" data-pkg="premium">
+        <span class="badge-popular">⭐ Most Popular</span>
+        <span class="select-mark">✓</span>
+        <h3>Premium</h3>
+        <div class="price" id="premium-price">599 <span class="unit">บาท</span></div>
+        <ul><li>วุฒิบัตรอิเล็กทรอนิกส์</li><li>เอกสารฉบับเต็ม</li></ul>
+      </div>
+      <div class="card pricing-card" data-pkg="vip">
+        <span class="select-mark">✓</span>
+        <h3>VIP Member</h3>
+        <div class="price">499 <span class="unit">บาท</span></div>
+        <ul><li>สิทธิ์ทั้งหมดใน Premium</li><li>ใช้งานระยะยาว</li></ul>
+      </div>
+    </div>
+
+    <label class="vip-toggle">
+      <input type="checkbox" id="vip-check" style="width:20px;height:20px;" />
+      <span>ฉันเป็นสมาชิก VIP เดิม (รับส่วนลด Premium เหลือ 419 บาท)</span>
+    </label>
+
+    <div class="mt-8" style="display:flex; justify-content:flex-end;">
+      <button class="btn btn-primary" id="to-step-2">ถัดไป</button>
+    </div>
+  </section>
+
+  <!-- STEP 2: Personal info -->
+  <section class="panel hidden" id="panel-2">
+    <div class="card">
+      <h2 style="margin-bottom:20px;">ข้อมูลผู้สมัคร</h2>
+      <form id="info-form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label>คำนำหน้า <span class="req">*</span></label>
+            <select class="input" name="title" required>
+              <option value="">เลือก</option>
+              <option>นาย</option><option>นาง</option><option>นางสาว</option>
+            </select>
+            <div class="field-error"></div>
+          </div>
+          <div class="form-group">
+            <label>ชื่อ <span class="req">*</span></label>
+            <input class="input" name="firstName" required />
+            <div class="field-error"></div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>นามสกุล <span class="req">*</span></label>
+            <input class="input" name="lastName" required />
+            <div class="field-error"></div>
+          </div>
+          <div class="form-group">
+            <label>เบอร์โทรศัพท์ <span class="req">*</span></label>
+            <input class="input" name="phone" inputmode="numeric" maxlength="10" placeholder="0812345678" required />
+            <div class="field-error"></div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>อีเมล <span class="req">*</span></label>
+          <input class="input" type="email" name="email" required />
+          <div class="field-error"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>ทราบข่าวจากช่องทางใด</label>
+            <select class="input" name="newsSource">
+              <option value="">เลือก</option>
+              <option>Facebook</option><option>LINE OA</option>
+              <option>หนังสือราชการ</option><option>เพื่อนแนะนำ</option><option>อื่น ๆ</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Facebook Name</label>
+            <input class="input" name="facebookName" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>ความคาดหวังต่อการอบรม</label>
+          <textarea class="input" name="expectation" rows="3"></textarea>
+        </div>
+        <div class="form-group">
+          <label style="display:flex; align-items:flex-start; gap:10px; font-weight:400;">
+            <input type="checkbox" name="pdpa" required style="margin-top:4px; width:18px; height:18px;" />
+            <span>ข้าพเจ้ายินยอมให้เก็บรวบรวมและใช้ข้อมูลส่วนบุคคลตามนโยบาย PDPA ของโครงการ <span class="req">*</span></span>
+          </label>
+          <div class="field-error"></div>
+        </div>
+      </form>
+    </div>
+    <div class="mt-6" style="display:flex; justify-content:space-between;">
+      <button class="btn btn-ghost" data-back="1">ย้อนกลับ</button>
+      <button class="btn btn-primary" id="to-step-3">ถัดไป</button>
+    </div>
+  </section>
+
+  <!-- STEP 3: Payment / Upload -->
+  <section class="panel hidden" id="panel-3">
+    <div class="card" id="payment-card">
+      <h2 style="margin-bottom:12px;">ชำระเงิน</h2>
+      <div class="pay-box">
+        <div class="pay-row"><span>ธนาคาร</span><span class="val">ไทยพาณิชย์ (SCB)</span></div>
+        <div class="pay-row"><span>เลขบัญชี</span><span class="val" id="scb-account">4-1016-8624-0</span><button class="btn btn-ghost btn-sm" data-copy="4-1016-8624-0">คัดลอก</button></div>
+        <div class="pay-row"><span>PromptPay</span><span class="val" id="promptpay">0626078601</span><button class="btn btn-ghost btn-sm" data-copy="0626078601">คัดลอก</button></div>
+        <div class="pay-row"><span>ยอดชำระ</span><span class="val" id="pay-amount" style="color:var(--primary); font-size:1.2rem;">0 บาท</span></div>
+      </div>
+    </div>
+
+    <div class="card mt-6" id="upload-card">
+      <h2 style="margin-bottom:12px;">อัปโหลดสลิปการชำระเงิน</h2>
+      <div class="upload-area" id="upload-area">
+        <div class="icon">📤</div>
+        <p><strong>คลิกเพื่อเลือกไฟล์</strong> หรือลากไฟล์มาวาง</p>
+        <p class="muted" style="font-size:.85rem;">รองรับ JPG, PNG, PDF ขนาดไม่เกิน 10MB</p>
+        <input type="file" id="slip-input" accept=".jpg,.jpeg,.png,.pdf" hidden />
+      </div>
+      <div class="upload-preview hidden" id="upload-preview">
+        <img id="preview-img" class="hidden" />
+        <div class="filename" id="preview-filename"></div>
+        <button class="btn btn-ghost btn-sm mt-4" id="remove-file">ลบไฟล์ / เลือกใหม่</button>
+      </div>
+      <div class="field-error" id="upload-error"></div>
+    </div>
+
+    <div class="mt-6" style="display:flex; justify-content:space-between;">
+      <button class="btn btn-ghost" data-back="2">ย้อนกลับ</button>
+      <button class="btn btn-primary" id="to-step-4">ถัดไป</button>
+    </div>
+  </section>
+
+  <!-- STEP 4: Review -->
+  <section class="panel hidden" id="panel-4">
+    <div class="card">
+      <h2 style="margin-bottom:16px;">ตรวจสอบข้อมูลก่อนส่ง</h2>
+      <div id="review-content" style="display:grid; gap:10px;"></div>
+    </div>
+    <div class="mt-6" style="display:flex; justify-content:space-between;">
+      <button class="btn btn-ghost" data-back="3">ย้อนกลับ</button>
+      <button class="btn btn-primary" id="submit-btn">
+        <span id="submit-label">ยืนยันการสมัคร</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- STEP 5: Success -->
+  <section class="panel hidden" id="panel-5">
+    <div class="card text-center">
+      <div style="font-size:3.5rem;">🎉</div>
+      <h2 class="mt-4">สมัครสำเร็จ!</h2>
+      <p class="muted mt-4">เลขทะเบียนของคุณ</p>
+      <div style="font-size:1.6rem; font-weight:800; color:var(--primary); margin:8px 0;" id="result-reg-id"></div>
+      <p class="muted" id="result-package"></p>
+      <div class="mt-6" style="display:flex; justify-content:center;">
+        <div id="qr-canvas" role="img" aria-label="QR Code เลขทะเบียนของคุณ"></div>
+      </div>
+      <p class="muted mt-4" style="font-size:.85rem;">เก็บ QR Code นี้ไว้เป็นหลักฐานการสมัคร</p>
+      <div class="mt-6" style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+        <a href="status.html" class="btn btn-outline">ตรวจสอบสถานะ</a>
+        <a href="index.html" class="btn btn-ghost">กลับหน้าแรก</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="sticky-summary" id="sticky-summary">
+  <div class="info">
+    <div class="pkg" id="sticky-pkg">Premium</div>
+    <div class="amt" id="sticky-amt">599 บาท</div>
+  </div>
+  <button class="btn btn-primary btn-sm" id="sticky-continue">ดำเนินการต่อ</button>
+</div>
+
+<script src="js/vendor/qrcode.min.js"></script>
+<script type="module" src="js/register.js"></script>
+</body>
+</html>
