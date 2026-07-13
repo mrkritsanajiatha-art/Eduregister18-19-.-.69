@@ -6,7 +6,7 @@
 // =====================================================================
 import { db } from "./firebase-config.js";
 import {
-  doc, runTransaction, getDoc, setDoc, serverTimestamp,
+  doc, runTransaction, getDoc, setDoc, updateDoc, serverTimestamp,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const COUNTER_DOC = "registrations";
@@ -58,6 +58,7 @@ export async function createRegistration(payload) {
     email: payload.email,
     newsSource: payload.newsSource || "",
     vip: !!payload.vip,
+    vipConfirmedName: payload.vipConfirmedName || "",
     package: payload.package,
     facebookName: payload.facebookName || "",
     slipUrl: payload.slipUrl || "",
@@ -82,4 +83,45 @@ export async function createRegistration(payload) {
   }
 
   return { registerId, ...data };
+}
+
+// ─── ผู้สมัครแก้ไขข้อมูลตัวเอง (ต้องรอแอดมินอนุมัติใหม่) ──────────
+// ส่งเฉพาะ field ที่แก้ไขได้ + บังคับ verifyStatus = 'Pending' เสมอ
+export async function selfEditRegistration(phone, patch) {
+  const docRef = doc(db, "registrations", phone);
+  const snap = await getDoc(docRef);
+  if (!snap.exists()) throw new Error("ไม่พบข้อมูลการสมัครของเบอร์นี้");
+  const current = snap.data();
+
+  const isFree = patch.package === "free";
+  const updated = {
+    title: patch.title ?? current.title,
+    firstName: patch.firstName ?? current.firstName,
+    lastName: patch.lastName ?? current.lastName,
+    email: patch.email ?? current.email,
+    newsSource: patch.newsSource ?? current.newsSource ?? "",
+    package: patch.package ?? current.package,
+    facebookName: patch.facebookName ?? current.facebookName ?? "",
+    expectation: patch.expectation ?? current.expectation ?? "",
+    vip: patch.vip ?? current.vip ?? false,
+    vipConfirmedName: patch.vipConfirmedName ?? current.vipConfirmedName ?? "",
+    pdpa: true,
+    // อัปเดตสลิปถ้ามีการอัปโหลดใหม่
+    slipUrl: patch.slipUrl ?? current.slipUrl ?? "",
+    // แก้ไขแล้วต้องรอตรวจสอบใหม่เสมอ
+    verifyStatus: "Pending",
+    paymentStatus: isFree ? "Exempt" : "Pending",
+    remark: "",
+    lastEditedAt: serverTimestamp(),
+  };
+
+  try {
+    await updateDoc(docRef, updated);
+  } catch (err) {
+    if (err.code === "permission-denied") {
+      throw new Error("ไม่สามารถแก้ไขข้อมูลได้ กรุณาตรวจสอบข้อมูลให้ถูกต้อง");
+    }
+    throw err;
+  }
+  return { ...current, ...updated };
 }

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>ติดต่อเรา | สมาพันธ์แพลตฟอร์มการศึกษาและอาชีพแห่งประเทศไทย</title>
 <meta name="description" content="ช่องทางติดต่อเจ้าหน้าที่ สมาพันธ์แพลตฟอร์มการศึกษาและอาชีพแห่งประเทศไทย" />
-<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="icon" type="image/png" href="images/logo.png" />
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700;800&family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css" />
 </head>
@@ -13,14 +13,18 @@
 
 <header class="site-header">
   <div class="container inner">
-    <a href="index.html" class="brand"><span class="logo">ศ</span><span>สมาพันธ์การศึกษาและอาชีพฯ</span></a>
+    <a href="index.html" class="brand"><img class="logo" src="images/logo.png" alt="โลโก้" /><span>สมาพันธ์แพลตฟอร์มการศึกษาและอาชีพ</span></a>
     <nav class="nav">
       <a href="index.html">หน้าแรก</a>
       <a href="register.html">สมัครอบรม</a>
       <a href="status.html">ตรวจสอบสถานะ</a>
       <a href="contact.html" class="active">ติดต่อเรา</a>
     </nav>
-    <button class="nav-toggle" aria-label="เมนู">☰</button>
+    <div style="display:flex; align-items:center; gap:8px;">
+      <a href="status.html" class="btn btn-outline btn-header-cta">🔍 ตรวจสอบสถานะ</a>
+      <a href="register.html" class="btn btn-primary btn-header-cta">📝 สมัครอบรม</a>
+      <button class="nav-toggle" aria-label="เมนู">☰</button>
+    </div>
   </div>
 </header>
 
@@ -32,47 +36,43 @@
 
   <div class="card">
     <div style="display:grid; gap:16px;">
-      <div style="display:flex; align-items:center; gap:14px;">
-        <div style="width:44px;height:44px;border-radius:12px;background:rgba(37,99,235,.1);display:grid;place-items:center;font-size:1.3rem;">💬</div>
+      <a href="https://lin.ee/97WqQm6" target="_blank" rel="noopener" style="display:flex; align-items:center; gap:14px;">
+        <div style="width:44px;height:44px;border-radius:12px;background:rgba(6,199,85,.12);display:grid;place-items:center;font-size:1.3rem;">💬</div>
         <div>
-          <div class="muted" style="font-size:.85rem;">LINE OpenChat</div>
-          <div style="font-weight:600;">เข้าร่วมกลุ่ม OpenChat สำหรับผู้สมัครอบรม</div>
+          <div class="muted" style="font-size:.85rem;">LINE Official Account</div>
+          <div style="font-weight:600; color:var(--primary);">เพิ่มเพื่อนเพื่อสอบถามและรับข่าวสาร →</div>
         </div>
-      </div>
-      <div style="display:flex; align-items:center; gap:14px;">
+      </a>
+      <a href="mailto:mrkritsanajiatha@gmail.com" style="display:flex; align-items:center; gap:14px;">
         <div style="width:44px;height:44px;border-radius:12px;background:rgba(37,99,235,.1);display:grid;place-items:center;font-size:1.3rem;">📧</div>
         <div>
           <div class="muted" style="font-size:.85rem;">อีเมล</div>
-          <div style="font-weight:600;">info@educonfederation.or.th</div>
+          <div style="font-weight:600; color:var(--primary);">mrkritsanajiatha@gmail.com</div>
         </div>
-      </div>
-      <div style="display:flex; align-items:center; gap:14px;">
-        <div style="width:44px;height:44px;border-radius:12px;background:rgba(37,99,235,.1);display:grid;place-items:center;font-size:1.3rem;">📱</div>
-        <div>
-          <div class="muted" style="font-size:.85rem;">โทรศัพท์</div>
-          <div style="font-weight:600;">062-607-8601</div>
-        </div>
-      </div>
+      </a>
       <div style="display:flex; align-items:center; gap:14px;">
         <div style="width:44px;height:44px;border-radius:12px;background:rgba(37,99,235,.1);display:grid;place-items:center;font-size:1.3rem;">🕐</div>
         <div>
           <div class="muted" style="font-size:.85rem;">เวลาทำการ</div>
-          <div style="font-weight:600;">จันทร์ - ศุกร์ 09:00 - 17:00 น.</div>
+          <div style="font-weight:600;">ทุกวัน เวลา 08.00 - 22.00 น.</div>
         </div>
       </div>
     </div>
   </div>
 
   <div class="card mt-6 text-center">
-    <p class="muted">ต้องการตรวจสอบสถานะการสมัครของคุณ?</p>
-    <a href="status.html" class="btn btn-primary mt-4">ตรวจสอบสถานะ</a>
+    <a href="https://lin.ee/97WqQm6" target="_blank" rel="noopener" class="btn btn-primary">💬 เพิ่มเพื่อนทาง LINE OA</a>
+    <a href="status.html" class="btn btn-outline mt-4">ตรวจสอบสถานะ</a>
   </div>
 </div>
+
+<a href="register.html" class="fab-register">📝 ลงทะเบียนอบรม</a>
 
 <footer class="site-footer">
   <div class="container footer-bottom">© 2026 สมาพันธ์แพลตฟอร์มการศึกษาและอาชีพแห่งประเทศไทย</div>
 </footer>
 
+<script type="module" src="js/analytics.js"></script>
 <script type="module">
   import { initNav } from "./js/common.js";
   initNav();

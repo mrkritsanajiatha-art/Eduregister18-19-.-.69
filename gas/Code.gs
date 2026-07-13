@@ -1,9 +1,10 @@
 /**
  * =====================================================================
- * Google Apps Script — Drive Upload Bridge
+ * Google Apps Script — Drive Upload Bridge + VIP List Verification
  * ---------------------------------------------------------------------
- * หน้าที่เดียว: รับไฟล์สลิป (base64) จากเว็บ Firebase แล้วเซฟลง
- * Google Drive folder ที่กำหนด จากนั้นคืน URL กลับไปให้เว็บเก็บใน Firestore
+ * 1) รับไฟล์สลิป (base64) จากเว็บ Firebase แล้วเซฟลง Google Drive folder
+ *    ที่กำหนด จากนั้นคืน URL กลับไปให้เว็บเก็บใน Firestore
+ * 2) ค้นหา/ยืนยันสิทธิ์ VIP จาก Google Sheet รายชื่อ (1 รายชื่อใช้ได้ 1 ครั้ง)
  *
  * วิธี Deploy:
  *   1. เปิด https://script.google.com/ สร้างโปรเจกต์ใหม่
@@ -15,12 +16,21 @@
  *        Who has access: Anyone
  *   5. คัดลอก Web app URL ไปใส่ที่ public/js/firebase-config.js (GAS_UPLOAD_URL)
  *      และใส่ค่า UPLOAD_TOKEN เดียวกันที่ตัวแปร UPLOAD_TOKEN ด้านล่างของไฟล์นั้น
+ *
+ * หมายเหตุ: ครั้งแรกที่รัน ระบบจะขอสิทธิ์เพิ่มเติมสำหรับเข้าถึง Google Sheets
+ * (นอกเหนือจาก Google Drive เดิม) กด Review permissions → Allow ตามปกติ
+ * บัญชีที่ deploy ต้องมีสิทธิ์แก้ไขชีตรายชื่อ VIP ด้วย
  * =====================================================================
  */
 
 var ROOT_FOLDER_ID = '1OOhPx842SMkkIqZUTL94abtrRY-6YsUj';
 var ALLOWED_MIME_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'application/pdf'];
 var MAX_FILE_BYTES = 10 * 1024 * 1024; // 10MB
+
+var VIP_SHEET_ID = '1_ibUqhoA4uJ4fsQm2KBweZ05nD1FWRI0qCPpuyvNdIE';
+var VIP_TAB_GID = 1104196974;   // แท็บที่เก็บรายชื่อ VIP (จาก gid ใน URL)
+var VIP_MIN_QUERY_LENGTH = 3;
+var VIP_MAX_RESULTS = 8;
 
 var MONTH_NAMES_EN = [
   'January', 'February', 'March', 'April', 'May', 'June',
@@ -38,12 +48,34 @@ function doPost(e) {
     if (body.action === 'uploadSlip') {
       return handleUploadSlip_(body);
     }
+    if (body.action === 'vipSearch') {
+      return handleVipSearch_(body);
+    }
+    if (body.action === 'vipConfirm') {
+      return handleVipConfirm_(body);
+    }
 
     return jsonResponse_({ success: false, message: 'Unknown action' });
   } catch (err) {
     logError_('doPost', err);
-    return jsonResponse_({ success: false, message: 'เกิดข้อผิดพลาดในระบบ กรุณาลองใหม่อีกครั้ง' });
+    return jsonResponse_({
+      success: false,
+      message: 'เกิดข้อผิดพลาดในระบบ กรุณาลองใหม่อีกครั้ง',
+      detail: String(err && err.message ? err.message : err),
+    });
   }
+}
+
+/**
+ * ⚙️ รันฟังก์ชันนี้ครั้งเดียวหลังวางโค้ด เพื่อขอสิทธิ์เข้าถึง Google Sheets + Drive
+ * (เลือก setup_authorize จากเมนูฟังก์ชัน แล้วกด ▶ Run → Allow ทุกสิทธิ์ที่ขอ)
+ * ถ้าเห็นผลลัพธ์ใน Log เป็นชื่อแท็บ = พร้อมใช้งาน
+ */
+function setup_authorize() {
+  var ss = SpreadsheetApp.openById(VIP_SHEET_ID);
+  var sheet = getVipSheet_();
+  DriveApp.getFolderById(ROOT_FOLDER_ID); // ขอสิทธิ์ Drive ด้วย
+  Logger.log('OK — VIP tab: "%s", rows: %s', sheet.getName(), sheet.getLastRow());
 }
 
 function doGet(e) {
@@ -104,6 +136,112 @@ function handleUploadSlip_(body) {
     });
   } finally {
     lock.releaseLock();
+  }
+}
+
+// ─────────────────────────────────────────────────────────────
+// VIP List: ค้นหา + ยืนยันสิทธิ์ (1 รายชื่อใช้ได้ 1 ครั้ง)
+// คอลัมน์ในชีต: A=ลำดับ B=คำนำหน้า C=ชื่อ D=นามสกุล
+//               E=ยืนยันแล้ว F=เบอร์โทรที่ยืนยัน G=วันที่ยืนยัน
+// ─────────────────────────────────────────────────────────────
+function handleVipSearch_(body) {
+  var query = String(body.query || '').trim();
+  if (query.length < VIP_MIN_QUERY_LENGTH) {
+    return jsonResponse_({ success: false, message: 'กรุณาพิมพ์อย่างน้อย ' + VIP_MIN_QUERY_LENGTH + ' ตัวอักษร' });
+  }
+
+  var sheet = getVipSheet_();
+  var data = sheet.getDataRange().getValues();
+  var needle = query.toLowerCase();
+  var results = [];
+
+  for (var i = 1; i < data.length; i++) {
+    var row = data[i];
+    var firstName = String(row[2] || '');
+    var lastName = String(row[3] || '');
+    var confirmed = row[4] === true;
+
+    if (confirmed) continue;
+    if (!firstName && !lastName) continue;
+
+    var matches = firstName.toLowerCase().indexOf(needle) !== -1 ||
+                  lastName.toLowerCase().indexOf(needle) !== -1;
+    if (!matches) continue;
+
+    results.push({
+      rowId: i + 1, // เลขแถวจริงในชีต (1-indexed)
+      title: row[1],
+      firstName: firstName,
+      lastName: lastName,
+    });
+
+    if (results.length >= VIP_MAX_RESULTS) break;
+  }
+
+  return jsonResponse_({ success: true, results: results });
+}
+
+function handleVipConfirm_(body) {
+  var rowId = parseInt(body.rowId, 10);
+  var phone = String(body.phone || '');
+
+  if (!rowId || rowId < 2) {
+    return jsonResponse_({ success: false, message: 'ข้อมูลไม่ถูกต้อง' });
+  }
+  if (!/^[0-9]{10}$/.test(phone)) {
+    return jsonResponse_({ success: false, message: 'เบอร์โทรไม่ถูกต้อง' });
+  }
+
+  var lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try {
+    var sheet = getVipSheet_();
+    var range = sheet.getRange(rowId, 1, 1, 7);
+    var row = range.getValues()[0];
+
+    if (!row[2] && !row[3]) {
+      return jsonResponse_({ success: false, message: 'ไม่พบรายชื่อนี้ในทะเบียน' });
+    }
+    if (row[4] === true) {
+      return jsonResponse_({ success: false, message: 'รายชื่อนี้ถูกใช้สิทธิ์ VIP ไปแล้ว กรุณาเลือกรายชื่อของคุณเองอีกครั้ง' });
+    }
+
+    sheet.getRange(rowId, 5).setValue(true);           // E: ยืนยันแล้ว
+    sheet.getRange(rowId, 6).setValue(phone);            // F: เบอร์โทรที่ยืนยัน
+    sheet.getRange(rowId, 7).setValue(new Date());       // G: วันที่ยืนยัน
+
+    logEvent_('VipConfirm', phone, 'row=' + rowId);
+
+    return jsonResponse_({
+      success: true,
+      title: row[1],
+      firstName: row[2],
+      lastName: row[3],
+    });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function getVipSheet_() {
+  var ss = SpreadsheetApp.openById(VIP_SHEET_ID);
+  var sheets = ss.getSheets();
+
+  // เลือกแท็บที่ตรงกับ gid ก่อน ถ้าไม่เจอค่อย fallback ไปแท็บแรก
+  var sheet = null;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].getSheetId() === VIP_TAB_GID) { sheet = sheets[i]; break; }
+  }
+  if (!sheet) sheet = sheets[0];
+
+  ensureVipColumns_(sheet);
+  return sheet;
+}
+
+function ensureVipColumns_(sheet) {
+  var header = sheet.getRange(1, 5, 1, 3).getValues()[0];
+  if (!header[0]) {
+    sheet.getRange(1, 5, 1, 3).setValues([['ยืนยันแล้ว', 'เบอร์โทรที่ยืนยัน', 'วันที่ยืนยัน']]);
   }
 }
 

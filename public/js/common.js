@@ -6,6 +6,8 @@ export const PACKAGES = {
   free:    { key: "free",    name: "Free",       price: 0,   emoji: "👀" },
   premium: { key: "premium", name: "Premium",    price: 599, vipPrice: 419, emoji: "⭐" },
   vip:     { key: "vip",     name: "VIP Member", price: 499, emoji: "👑" },
+  // แพ็กเกจรวม: ราคาพิเศษเมื่อสมัคร Premium + VIP พร้อมกัน (ปกติแยกซื้อ 1,098 บาท)
+  bundle:  { key: "bundle",  name: "Premium + VIP", price: 979, originalPrice: 1098, emoji: "🎁" },
 };
 
 export const PAYMENT = {
@@ -75,6 +77,21 @@ export function makeKeyboardClickable(el, role = "button") {
       e.preventDefault();
       el.click();
     }
+  });
+}
+
+// ─── ปุ่ม "ดูเพิ่มเติม" ในการ์ดแพ็กเกจ (เปิด/ปิดรายละเอียดของการ์ดตัวเอง) ─
+export function initCardMoreToggles() {
+  document.querySelectorAll(".card-more-toggle").forEach((btn) => {
+    const panel = document.getElementById(btn.dataset.target);
+    if (!panel) return;
+    btn.setAttribute("aria-expanded", "false");
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation(); // กันไม่ให้ทะลุไปโดน click ของการ์ด (เลือกแพ็กเกจ) ถ้ามี
+      const open = panel.classList.toggle("open");
+      btn.setAttribute("aria-expanded", String(open));
+      btn.querySelector(".label").textContent = open ? "ย่อรายละเอียด" : "ดูเพิ่มเติม";
+    });
   });
 }
 

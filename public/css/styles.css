@@ -101,13 +101,29 @@ h3 { font-size: 1.25rem; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; }
 .brand .logo {
   width: 40px; height: 40px; border-radius: 12px;
-  background: linear-gradient(135deg, var(--primary), var(--secondary));
-  display: grid; place-items: center; color: #fff; font-weight: 800;
+  object-fit: contain; flex-shrink: 0;
 }
 .nav { display: flex; align-items: center; gap: var(--space-3); }
 .nav a { font-weight: 500; color: var(--text-secondary); padding: 8px 12px; border-radius: 10px; }
 .nav a:hover, .nav a.active { color: var(--primary); background: rgba(37,99,235,.06); }
-.nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+
+/* ปุ่มสมัครอบรมในหัวเว็บ — ให้เด่นชัดกว่าลิงก์เมนูอื่น เห็นได้ทุกขนาดจอ */
+.btn-header-cta {
+  min-height: 44px; padding: 10px 20px; font-size: .95rem;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, .32);
+}
+.btn-header-cta:hover:not(:disabled) { box-shadow: 0 6px 18px rgba(37, 99, 235, .4); }
+@media (max-width: 640px) {
+  .btn-header-cta { padding: 9px 14px; font-size: .85rem; }
+}
+.nav-toggle {
+  display: none; cursor: pointer; padding: 0;
+  width: 44px; height: 44px; border-radius: 12px;
+  background: var(--primary); color: #fff; border: none;
+  font-size: 1.4rem; line-height: 1; align-items: center; justify-content: center;
+  box-shadow: var(--shadow-soft);
+}
+.nav-toggle:active { transform: scale(0.94); }
 
 /* ── Hero ───────────────────────────────────────────────────── */
 .hero { padding: var(--space-16) 0; text-align: center; }
@@ -124,6 +140,31 @@ h3 { font-size: 1.25rem; }
 .section-head { text-align: center; margin-bottom: var(--space-12); }
 .section-head p { color: var(--text-secondary); margin-top: var(--space-2); }
 
+/* ── Courses ────────────────────────────────────────────────── */
+.course-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-6); }
+.course-card { border-left: 4px solid var(--primary); }
+.course-card h3 { margin: var(--space-2) 0 var(--space-3); font-size: 1.1rem; line-height: 1.4; }
+.course-date {
+  display: inline-block; background: rgba(37,99,235,.08); color: var(--primary);
+  font-weight: 600; font-size: .85rem; padding: 5px 12px; border-radius: 999px;
+}
+
+/* ── Benefits (collapsible) ─────────────────────────────────── */
+.benefit-toggle {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  width: 100%; cursor: pointer; font-family: inherit; font-weight: 600; font-size: 1rem;
+  padding: var(--space-4); background: var(--card); color: var(--text);
+  border: 1.5px solid var(--border); border-radius: var(--r-md);
+}
+.benefit-toggle:hover { border-color: var(--primary); }
+.benefit-toggle .chev { transition: transform .3s; }
+.benefit-toggle[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.benefit-panel { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+.benefit-panel.open { max-height: 1400px; }
+.benefit-panel ul { list-style: none; margin: var(--space-4) 0 0; padding: 0 var(--space-2); }
+.benefit-panel li { display: flex; align-items: flex-start; gap: 8px; padding: 6px 0; color: var(--text-secondary); }
+.benefit-panel li::before { content: "🎁"; flex-shrink: 0; }
+
 /* ── Timeline ───────────────────────────────────────────────── */
 .timeline-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); }
 .timeline-card { text-align: center; }
@@ -131,7 +172,7 @@ h3 { font-size: 1.25rem; }
 .timeline-card h3 { margin: var(--space-3) 0 var(--space-2); }
 
 /* ── Pricing ────────────────────────────────────────────────── */
-.pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); align-items: stretch; }
+.pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: var(--space-6); align-items: stretch; }
 .pricing-card {
   position: relative; display: flex; flex-direction: column;
   cursor: pointer; transition: all .25s ease;
@@ -141,7 +182,7 @@ h3 { font-size: 1.25rem; }
 .pricing-card.popular { border-color: var(--primary); }
 .pricing-card .badge-popular {
   position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
-  background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff;
+  background: var(--primary); color: #fff;
   padding: 5px 18px; border-radius: 999px; font-size: .82rem; font-weight: 700;
   box-shadow: var(--shadow-soft); white-space: nowrap;
 }
@@ -158,12 +199,73 @@ h3 { font-size: 1.25rem; }
 }
 .pricing-card.selected .select-mark { display: grid; }
 
+.card-more-toggle {
+  display: flex; align-items: center; justify-content: center; gap: 4px;
+  width: 100%; background: none; border: none; cursor: pointer;
+  color: var(--primary); font-weight: 600; font-size: .85rem; font-family: inherit;
+  padding: 8px 0; margin-top: -4px;
+}
+.card-more-toggle .chev { transition: transform .3s; font-size: .75rem; }
+.card-more-toggle[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.card-more-panel { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+.card-more-panel.open { max-height: 600px; }
+.card-more-panel ul { list-style: none; margin: 0 0 var(--space-3); padding: 0; }
+.card-more-panel li { display: flex; align-items: flex-start; gap: 8px; padding: 5px 0; color: var(--text-secondary); font-size: .92rem; }
+.card-more-panel li::before { content: "✓"; color: var(--success); font-weight: 800; flex-shrink: 0; }
+
+/* ── Benefits comparison table (checklist) ───────────────────── */
+.compare-wrap {
+  overflow-x: auto; border-radius: var(--r-lg); border: 1px solid var(--border);
+  background: var(--card); box-shadow: var(--shadow-soft);
+  -webkit-overflow-scrolling: touch;
+}
+.compare-table { width: 100%; border-collapse: collapse; min-width: 640px; }
+.compare-table th, .compare-table td {
+  padding: 14px 18px; text-align: center; border-bottom: 1px solid var(--border);
+  font-size: .92rem; white-space: nowrap;
+}
+.compare-table tbody th {
+  text-align: left; font-weight: 500; color: var(--text); white-space: normal;
+  min-width: 220px;
+}
+.compare-table thead th {
+  padding: 20px 18px; vertical-align: top; border-bottom: 2px solid var(--border);
+}
+.compare-table tbody tr:last-child th,
+.compare-table tbody tr:last-child td { border-bottom: none; }
+.compare-table tbody tr:hover { background: rgba(37, 99, 235, .025); }
+
+.compare-corner {
+  position: sticky; left: 0; z-index: 3; background: var(--card);
+}
+.compare-table tbody th {
+  position: sticky; left: 0; z-index: 2; background: var(--card);
+}
+.compare-table tbody tr:hover th { background: var(--surface); }
+
+.compare-pkg-name { font-weight: 700; font-size: 1.05rem; color: var(--text); }
+.compare-pkg-price { font-weight: 800; color: var(--primary); margin-top: 4px; }
+
+.compare-col-popular { background: rgba(37, 99, 235, .05); }
+.compare-table thead th.compare-col-popular { background: rgba(37, 99, 235, .08); }
+
+.compare-yes { color: var(--success); font-weight: 800; font-size: 1.1rem; }
+.compare-no { color: var(--text-secondary); font-weight: 700; font-size: 1.05rem; }
+
 /* ── VIP discount checkbox ──────────────────────────────────── */
 .vip-toggle {
   display: flex; align-items: center; gap: 12px; justify-content: center;
   margin: var(--space-8) auto 0; max-width: 420px; padding: var(--space-4);
   background: var(--card); border: 1px solid var(--border); border-radius: var(--r-md);
 }
+
+.vip-candidate-btn {
+  display: flex; justify-content: space-between; align-items: center;
+  width: 100%; text-align: left; padding: 10px 14px;
+  background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--r-md);
+  cursor: pointer; font-family: inherit; font-size: .95rem; transition: all .15s;
+}
+.vip-candidate-btn:hover { border-color: var(--primary); background: rgba(37,99,235,.05); }
 
 /* ── Forms ──────────────────────────────────────────────────── */
 .form-group { margin-bottom: var(--space-4); }
@@ -262,6 +364,44 @@ textarea.input { resize: vertical; min-height: 90px; }
 .toast.error { border-left-color: var(--danger); }
 @keyframes slideIn { from { transform: translateX(120%); opacity: 0; } to { transform: none; opacity: 1; } }
 
+/* ── Floating register button (ติดตามการเลื่อนจอ มุมขวาล่าง) ── */
+.fab-register {
+  position: fixed; right: 20px; bottom: 20px; z-index: 60;
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--primary); color: #fff; font-weight: 700; font-size: .95rem;
+  padding: 14px 22px; border-radius: 999px; box-shadow: var(--shadow-hover);
+  transition: transform .2s, box-shadow .2s; animation: fadeIn .4s ease .3s both;
+}
+.fab-register:hover { background: var(--primary-hover); transform: translateY(-3px) scale(1.03); }
+.fab-register:active { transform: translateY(0) scale(0.98); }
+@media (max-width: 640px) {
+  .fab-register { right: 16px; bottom: 16px; padding: 13px 18px; font-size: .9rem; }
+}
+
+/* ── Loading overlay (ระหว่างส่งข้อมูลสมัคร) ─────────────────── */
+.loading-overlay {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(238, 245, 255, .82); backdrop-filter: blur(6px);
+  display: none; align-items: center; justify-content: center; padding: 24px;
+}
+.loading-overlay.show { display: flex; animation: fadeIn .25s ease; }
+.loading-box {
+  background: var(--card); border-radius: var(--r-lg); box-shadow: var(--shadow-hover);
+  padding: var(--space-8) var(--space-6); text-align: center; max-width: 380px; width: 100%;
+  border: 1px solid var(--border);
+}
+.loading-spinner {
+  width: 68px; height: 68px; margin: 0 auto var(--space-6);
+  border: 6px solid rgba(37, 99, 235, .15); border-top-color: var(--primary);
+  border-radius: 50%; animation: spin .8s linear infinite;
+}
+.loading-box h3 { color: var(--primary); }
+.loading-box .muted { margin-top: 6px; }
+.loading-warn {
+  margin-top: var(--space-6); padding: 10px 14px; border-radius: var(--r-md);
+  background: rgba(245, 158, 11, .12); color: #B45309; font-weight: 600; font-size: .9rem;
+}
+
 /* ── Modal ──────────────────────────────────────────────────── */
 .modal-backdrop {
   position: fixed; inset: 0; background: rgba(15,23,42,.55); z-index: 90;
@@ -269,6 +409,29 @@ textarea.input { resize: vertical; min-height: 90px; }
 }
 .modal-backdrop.open { display: flex; }
 .modal { background: var(--card); border-radius: var(--r-lg); max-width: 560px; width: 100%; max-height: 90vh; overflow: auto; padding: var(--space-6); }
+
+/* ── Compare Modal ────────────────────────────────────────── */
+.compare-modal-inner {
+  position: relative; background: var(--card); border-radius: var(--r-lg);
+  max-width: 960px; width: 100%; max-height: 92vh; overflow: auto;
+  padding: var(--space-6); padding-top: 16px;
+  box-shadow: var(--shadow-hover);
+}
+@media (max-width: 640px) {
+  .compare-modal-inner { max-width: 100%; max-height: 100vh; border-radius: 0; padding: 12px; padding-top: 12px; }
+  #compare-modal.modal-backdrop { padding: 0; }
+}
+.compare-modal-close {
+  position: sticky; top: 0; float: right; z-index: 100;
+  width: 48px; height: 48px; border-radius: 50%;
+  background: var(--danger); color: #fff; border: 3px solid #fff;
+  font-size: 1.4rem; font-weight: 800; cursor: pointer;
+  display: grid; place-items: center;
+  box-shadow: 0 4px 16px rgba(0,0,0,.25);
+  transition: transform .15s;
+  margin: -8px -8px 0 0;
+}
+.compare-modal-close:hover { transform: scale(1.1); }
 
 /* ── Spinner / skeleton ─────────────────────────────────────── */
 .spinner { width: 18px; height: 18px; border: 3px solid rgba(255,255,255,.4); border-top-color: #fff; border-radius: 50%; animation: spin .7s linear infinite; }
@@ -302,15 +465,18 @@ table.data tr:hover { background: rgba(37,99,235,.03); }
 
 /* ── Responsive ─────────────────────────────────────────────── */
 @media (max-width: 900px) {
-  .pricing-grid, .timeline-grid { grid-template-columns: 1fr; }
+  .pricing-grid, .timeline-grid, .course-grid { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; gap: var(--space-6); }
 }
 @media (max-width: 640px) {
   .nav { display: none; position: absolute; top: 68px; left: 0; right: 0; flex-direction: column; background: var(--card); padding: var(--space-4); border-bottom: 1px solid var(--border); }
   .nav.open { display: flex; }
-  .nav-toggle { display: block; }
+  .nav-toggle { display: flex; }
   .form-row, .grid-2 { grid-template-columns: 1fr; }
   .sticky-summary { display: flex; }
   .step .label { display: none; }
   body { padding-bottom: 80px; }
+}
+@media (max-width: 900px) {
+  .container [style*="grid-template-columns:1fr 1fr"] { grid-template-columns: 1fr !important; }
 }

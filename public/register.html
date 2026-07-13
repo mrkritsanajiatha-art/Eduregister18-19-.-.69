@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>สมัครอบรม | สมาพันธ์แพลตฟอร์มการศึกษาและอาชีพแห่งประเทศไทย</title>
 <meta name="description" content="สมัครเข้าร่วมอบรมออนไลน์ 5 ขั้นตอนง่าย ๆ เลือกแพ็กเกจ กรอกข้อมูล อัปโหลดสลิป และรับเลขทะเบียนทันที" />
-<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="icon" type="image/png" href="images/logo.png" />
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700;800&family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css" />
 </head>
@@ -13,14 +13,17 @@
 
 <header class="site-header">
   <div class="container inner">
-    <a href="index.html" class="brand"><span class="logo">ศ</span><span>สมาพันธ์การศึกษาและอาชีพฯ</span></a>
+    <a href="index.html" class="brand"><img class="logo" src="images/logo.png" alt="โลโก้" /><span>สมาพันธ์แพลตฟอร์มการศึกษาและอาชีพ</span></a>
     <nav class="nav">
       <a href="index.html">หน้าแรก</a>
       <a href="register.html" class="active">สมัครอบรม</a>
       <a href="status.html">ตรวจสอบสถานะ</a>
       <a href="contact.html">ติดต่อเรา</a>
     </nav>
-    <button class="nav-toggle" aria-label="เมนู">☰</button>
+    <div style="display:flex; align-items:center; gap:8px;">
+      <a href="status.html" class="btn btn-outline btn-header-cta">🔍 ตรวจสอบสถานะ</a>
+      <button class="nav-toggle" aria-label="เมนู">☰</button>
+    </div>
   </div>
 </header>
 
@@ -44,27 +47,135 @@
         <span class="select-mark">✓</span>
         <h3>Free</h3>
         <div class="price">0 <span class="unit">บาท</span></div>
-        <ul><li>รับชมผ่าน Facebook Live</li><li>เอกสารพื้นฐาน</li></ul>
+        <ul><li>เรียนผ่าน Facebook Live</li><li>เอกสารหลักสูตร 1, 4 ฟรี</li></ul>
+        <button type="button" class="card-more-toggle" data-target="reg-more-free"><span class="label">ดูเพิ่มเติม</span> <span class="chev">▾</span></button>
+        <div class="card-more-panel" id="reg-more-free">
+          <ul>
+            <li>สิทธิ์เข้าเรียนออนไลน์ (Facebook Live)</li>
+            <li>เอกสารประกอบการอบรมหลักสูตรที่ 1 และ 4 ฟรี</li>
+            <li>แชร์โพสต์ Facebook เป็นสาธารณะ รับสิทธิ์ใช้งาน TH-TEACHERS (แหล่งรวมเครื่องมือครู)</li>
+          </ul>
+        </div>
       </div>
       <div class="card pricing-card popular" data-pkg="premium">
         <span class="badge-popular">⭐ Most Popular</span>
         <span class="select-mark">✓</span>
         <h3>Premium</h3>
         <div class="price" id="premium-price">599 <span class="unit">บาท</span></div>
-        <ul><li>วุฒิบัตรอิเล็กทรอนิกส์</li><li>เอกสารฉบับเต็ม</li></ul>
+        <ul><li>วุฒิบัตร 24 ชม. (4 ฉบับ, PA)</li><li>Tools + AI Skills ครบ</li><li>และอีก 9 สิทธิประโยชน์</li></ul>
+        <button type="button" class="card-more-toggle" data-target="reg-more-premium"><span class="label">ดูเพิ่มเติม</span> <span class="chev">▾</span></button>
+        <div class="card-more-panel" id="reg-more-premium">
+          <ul>
+            <li>วุฒิบัตรจำนวน 24 ชั่วโมง (4 ฉบับ ฉบับละ 6 ชั่วโมง ครบทั้ง 4 หลักสูตร) ใช้ต่ออายุใบประกอบวิชาชีพครู / ชั่วโมงอบรม PA</li>
+            <li>ไฟล์ .md สำหรับนวัตกรรมการจัดการเรียนการสอนและระบบสนับสนุนการศึกษาทุกงาน</li>
+            <li>สิทธิ์เข้าใช้งานเว็บไซต์ Tools ต่าง ๆ ใน TH-TEACHERS</li>
+            <li>Skills (ความฉลาดเฉพาะด้าน) สำหรับ Antigravity และ Claude</li>
+            <li>สิทธิ์เข้าใช้งาน Canva Education รูปแบบ Team</li>
+            <li>เอกสารประกอบการอบรม (หลักสูตรที่ 1, 4)</li>
+            <li>สมาพันธ์แพลตฟอร์ม ไลบรารี (อัปเดทใหม่ต่อเนื่องในอนาคต)</li>
+            <li>นวัตกรรมและรายงานผลการใช้นวัตกรรมที่ผ่านการพิจารณา (DPA) แล้ว</li>
+            <li>ชุดคำสั่ง AI สำหรับช่วยสร้างนวัตกรรมและรายงานผลการใช้นวัตกรรม</li>
+            <li>แจกฟรี 500 Token สำหรับเว็บแอปพลิเคชัน DocuHub (แหล่งรวมเครื่องมือครูและงานเอกสารอิเล็กทรอนิกส์)</li>
+            <li>ไอเดียและคอนเซปต์สำหรับทำคลิปวิดีโอเพื่อการสอนและปักตะกร้า</li>
+          </ul>
+        </div>
       </div>
       <div class="card pricing-card" data-pkg="vip">
         <span class="select-mark">✓</span>
         <h3>VIP Member</h3>
         <div class="price">499 <span class="unit">บาท</span></div>
-        <ul><li>สิทธิ์ทั้งหมดใน Premium</li><li>ใช้งานระยะยาว</li></ul>
+        <ul><li>สิทธิ์ Tools/AI ส่วนใหญ่ใน Premium</li><li>เรียนย้อนหลังตลอดชีพ</li></ul>
+        <button type="button" class="card-more-toggle" data-target="reg-more-vip"><span class="label">ดูเพิ่มเติม</span> <span class="chev">▾</span></button>
+        <div class="card-more-panel" id="reg-more-vip">
+          <ul>
+            <li>ไฟล์ .md สำหรับนวัตกรรมการจัดการเรียนการสอนและระบบสนับสนุนการศึกษาทุกงาน</li>
+            <li>สิทธิ์เข้าใช้งานเว็บไซต์ Tools ต่าง ๆ ใน TH-TEACHERS</li>
+            <li>เอกสารประกอบการอบรม (หลักสูตรที่ 1, 4)</li>
+            <li>สมาพันธ์แพลตฟอร์ม ไลบรารี (อัปเดทใหม่ต่อเนื่องในอนาคต)</li>
+            <li>นวัตกรรมและรายงานผลการใช้นวัตกรรมที่ผ่านการพิจารณา (DPA) แล้ว</li>
+            <li>ชุดคำสั่ง AI สำหรับช่วยสร้างนวัตกรรมและรายงานผลการใช้นวัตกรรม</li>
+            <li>แจกฟรี 500 Token สำหรับเว็บแอปพลิเคชัน DocuHub</li>
+            <li>ไอเดียและคอนเซปต์สำหรับทำคลิปวิดีโอเพื่อการสอนและปักตะกร้า</li>
+            <li>เข้าร่วมกลุ่มเรียนออนไลน์ย้อนหลังของสมาพันธ์ทุกหลักสูตร <strong>ตลอดชีพ</strong></li>
+            <li>อัปเดทเนื้อหา AI <strong>ตลอดชีพ</strong></li>
+          </ul>
+        </div>
+      </div>
+      <div class="card pricing-card" data-pkg="bundle">
+        <span class="select-mark">✓</span>
+        <h3>🎁 Premium + VIP</h3>
+        <div class="price"><span class="old-price">1,098</span>979 <span class="unit">บาท</span></div>
+        <ul><li>สิทธิ์ Premium + VIP ครบ</li><li>คุ้มกว่าซื้อแยก 119 บาท</li></ul>
+        <button type="button" class="card-more-toggle" data-target="reg-more-bundle"><span class="label">ดูเพิ่มเติม</span> <span class="chev">▾</span></button>
+        <div class="card-more-panel" id="reg-more-bundle">
+          <ul>
+            <li>สิทธิ์ทั้งหมดในแพ็กเกจ Premium (11 รายการ)</li>
+            <li>เข้าร่วมกลุ่มเรียนออนไลน์ย้อนหลังของสมาพันธ์ทุกหลักสูตร <strong>ตลอดชีพ</strong></li>
+            <li>อัปเดทเนื้อหา AI <strong>ตลอดชีพ</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin:24px auto 0;">
+      <button type="button" class="benefit-toggle" id="benefit-toggle" aria-expanded="false" aria-controls="benefit-panel">
+        <span>🎁 ดูสิทธิประโยชน์ทั้งหมด พร้อมเปรียบเทียบทุกแพ็กเกจ</span>
+        <span class="chev">▾</span>
+      </button>
+      <div class="benefit-panel" id="benefit-panel">
+        <div class="compare-wrap mt-4">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th class="compare-corner"></th>
+                <th><div class="compare-pkg-name">Free</div><div class="compare-pkg-price">0 บาท</div></th>
+                <th class="compare-col-popular">
+                  <span class="badge-popular" style="position:static; display:inline-block; margin-bottom:8px;">⭐ Popular</span>
+                  <div class="compare-pkg-name">Premium</div>
+                  <div class="compare-pkg-price">599 บาท<br><span class="muted" style="font-weight:400; font-size:.78rem;">หรือ 419 (VIP เดิม)</span></div>
+                </th>
+                <th><div class="compare-pkg-name">VIP Member</div><div class="compare-pkg-price">499 บาท</div></th>
+                <th><div class="compare-pkg-name">🎁 Premium+VIP</div><div class="compare-pkg-price">979 บาท<br><span class="muted" style="font-weight:400; font-size:.78rem;">จาก 1,098 บาท</span></div></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">รับชม Facebook Live</th><td><span class="compare-yes" aria-label="มี">✓</span></td><td class="compare-col-popular"><span class="compare-no" aria-label="ไม่มี">–</span></td><td><span class="compare-no" aria-label="ไม่มี">–</span></td><td><span class="compare-no" aria-label="ไม่มี">–</span></td></tr>
+              <tr><th scope="row">เอกสารประกอบการอบรม (หลักสูตรที่ 1, 4)</th><td><span class="compare-yes" aria-label="มี">✓</span></td><td class="compare-col-popular"><span class="compare-yes" aria-label="มี">✓</span></td><td><span class="compare-yes" aria-label="มี">✓</span></td><td><span class="compare-yes" aria-label="มี">✓</span></td></tr>
+              <tr><th scope="row">สิทธิ์ใช้งาน TH-TEACHERS (เครื่องมือครู)</th><td><span class="compare-yes" aria-label="มี">✓</span><br><span class="muted" style="font-weight:400; font-size:.75rem;">(ต้องแชร์โพสต์)</span></td><td class="compare-col-popular"><span class="compare-yes" aria-label="มี">✓</span></td><td><span class="compare-yes" aria-label="มี">✓</span></td><td><span class="compare-yes" aria-label="มี">✓</span></td></tr>
+              <tr><th scope="row">วุฒิบัตร 24 ชั่วโมง (4 ฉบับ, ต่อ PA ได้)</th><td><span class="compare-no" aria-label="ไม่มี">–</span></td><td class="compare-col-popular"><span class="compare-yes" aria-label="มี">✓</span></td><td><span class="compare-no" aria-label="ไม่มี">–</span></td><td><span class="compare-yes" aria-label="มี">✓</span></td></tr>
+              <tr><th scope="row">ไฟล์ .md นวัตกรรมการจัดการเรียนรู้</th><td><span class="compare-no" aria-label="ไม่มี">–</span></td><td class="compare-col-popular"><span class="compare-yes" aria-label="มี">✓</span></td><td><span class="compare-yes" aria-label="มี">✓</span></td><td><span class="compare-yes" aria-label="มี">✓</span></td></tr>
+              <tr><th scope="row">Skills เฉพาะด้าน (Antigravity/Claude)</th><td><span class="compare-no" aria-label="ไม่มี">–</span></td><td class="compare-col-popular"><span class="compare-yes" aria-label="มี">✓</span></td><td><span class="compare-no" aria-label="ไม่มี">–</span></td><td><span class="compare-yes" aria-label="มี">✓</span></td></tr>
+              <tr><th scope="row">Canva Education (Team)</th><td><span class="compare-no" aria-label="ไม่มี">–</span></td><td class="compare-col-popular"><span class="compare-yes" aria-label="มี">✓</span></td><td><span class="compare-no" aria-label="ไม่มี">–</span></td><td><span class="compare-yes" aria-label="มี">✓</span></td></tr>
+              <tr><th scope="row">สมาพันธ์แพลตฟอร์ม ไลบรารี</th><td><span class="compare-no" aria-label="ไม่มี">–</span></td><td class="compare-col-popular"><span class="compare-yes" aria-label="มี">✓</span></td><td><span class="compare-yes" aria-label="มี">✓</span></td><td><span class="compare-yes" aria-label="มี">✓</span></td></tr>
+              <tr><th scope="row">นวัตกรรม + รายงานผล (DPA)</th><td><span class="compare-no" aria-label="ไม่มี">–</span></td><td class="compare-col-popular"><span class="compare-yes" aria-label="มี">✓</span></td><td><span class="compare-yes" aria-label="มี">✓</span></td><td><span class="compare-yes" aria-label="มี">✓</span></td></tr>
+              <tr><th scope="row">ชุดคำสั่ง AI สำหรับสร้างนวัตกรรม</th><td><span class="compare-no" aria-label="ไม่มี">–</span></td><td class="compare-col-popular"><span class="compare-yes" aria-label="มี">✓</span></td><td><span class="compare-yes" aria-label="มี">✓</span></td><td><span class="compare-yes" aria-label="มี">✓</span></td></tr>
+              <tr><th scope="row">500 Token เว็บแอป DocuHub</th><td><span class="compare-no" aria-label="ไม่มี">–</span></td><td class="compare-col-popular"><span class="compare-yes" aria-label="มี">✓</span></td><td><span class="compare-yes" aria-label="มี">✓</span></td><td><span class="compare-yes" aria-label="มี">✓</span></td></tr>
+              <tr><th scope="row">ไอเดีย/คอนเซปต์คลิปวิดีโอการสอน</th><td><span class="compare-no" aria-label="ไม่มี">–</span></td><td class="compare-col-popular"><span class="compare-yes" aria-label="มี">✓</span></td><td><span class="compare-yes" aria-label="มี">✓</span></td><td><span class="compare-yes" aria-label="มี">✓</span></td></tr>
+              <tr><th scope="row">เรียนย้อนหลังทุกหลักสูตร <strong>ตลอดชีพ</strong></th><td><span class="compare-no" aria-label="ไม่มี">–</span></td><td class="compare-col-popular"><span class="compare-no" aria-label="ไม่มี">–</span></td><td><span class="compare-yes" aria-label="มี">✓</span></td><td><span class="compare-yes" aria-label="มี">✓</span></td></tr>
+              <tr><th scope="row">อัปเดตเนื้อหา AI <strong>ตลอดชีพ</strong></th><td><span class="compare-no" aria-label="ไม่มี">–</span></td><td class="compare-col-popular"><span class="compare-no" aria-label="ไม่มี">–</span></td><td><span class="compare-yes" aria-label="มี">✓</span></td><td><span class="compare-yes" aria-label="มี">✓</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted text-center mt-2" style="font-size:.8rem;">← เลื่อนดูตารางได้ทางซ้าย-ขวาบนมือถือ</p>
       </div>
     </div>
 
     <label class="vip-toggle">
       <input type="checkbox" id="vip-check" style="width:20px;height:20px;" />
-      <span>ฉันเป็นสมาชิก VIP เดิม (รับส่วนลด Premium เหลือ 419 บาท)</span>
+      <span>ฉันเป็นสมาชิกเดิมของสมาพันธ์ฯ (ยืนยันสิทธิ์ส่วนลด Premium เหลือ 419 บาท)</span>
     </label>
+
+    <div class="card hidden" id="vip-search-box" style="max-width:520px; margin:12px auto 0;">
+      <label style="font-weight:500; font-size:.9rem;">พิมพ์ชื่อหรือนามสกุลของคุณ (อย่างน้อย 3 ตัวอักษร)</label>
+      <input class="input mt-4" id="vip-search-input" placeholder="เช่น จินตนา หรือ บุญพูน" autocomplete="off" />
+      <div id="vip-search-results" class="mt-4" style="display:grid; gap:8px;"></div>
+      <div class="field-error" id="vip-search-error"></div>
+
+      <div id="vip-confirmed-box" class="hidden mt-4" style="padding:12px; background:rgba(34,197,94,.08); border:1px solid var(--success); border-radius:var(--r-md);">
+        ✓ ยืนยันสิทธิ์ VIP สำหรับ <strong id="vip-confirmed-name"></strong> แล้ว
+        <button type="button" class="btn btn-ghost btn-sm" id="vip-change-btn">เปลี่ยน</button>
+      </div>
+    </div>
 
     <div class="mt-8" style="display:flex; justify-content:flex-end;">
       <button class="btn btn-primary" id="to-step-2">ถัดไป</button>
@@ -79,10 +190,12 @@
         <div class="form-row">
           <div class="form-group">
             <label>คำนำหน้า <span class="req">*</span></label>
-            <select class="input" name="title" required>
+            <select class="input" name="title" id="title-select" required>
               <option value="">เลือก</option>
               <option>นาย</option><option>นาง</option><option>นางสาว</option>
+              <option value="อื่นๆ">อื่นๆ (ระบุเอง)</option>
             </select>
+            <input class="input hidden mt-4" name="titleOther" id="title-other" placeholder="ระบุคำนำหน้า เช่น ดร., ว่าที่ ร.ต." />
             <div class="field-error"></div>
           </div>
           <div class="form-group">
@@ -145,6 +258,10 @@
   <section class="panel hidden" id="panel-3">
     <div class="card" id="payment-card">
       <h2 style="margin-bottom:12px;">ชำระเงิน</h2>
+      <div class="text-center mb-4">
+        <div id="payment-qr" style="display:inline-block; padding:12px; background:#fff; border-radius:var(--r-md); border:1px solid var(--border);"></div>
+        <p class="muted mt-2" style="font-size:.85rem;">สแกนจ่ายผ่าน PromptPay ยอดเงินระบุอัตโนมัติ</p>
+      </div>
       <div class="pay-box">
         <div class="pay-row"><span>ธนาคาร</span><span class="val">ไทยพาณิชย์ (SCB)</span></div>
         <div class="pay-row"><span>เลขบัญชี</span><span class="val" id="scb-account">4-1016-8624-0</span><button class="btn btn-ghost btn-sm" data-copy="4-1016-8624-0">คัดลอก</button></div>
@@ -201,6 +318,20 @@
         <div id="qr-canvas" role="img" aria-label="QR Code เลขทะเบียนของคุณ"></div>
       </div>
       <p class="muted mt-4" style="font-size:.85rem;">เก็บ QR Code นี้ไว้เป็นหลักฐานการสมัคร</p>
+
+      <div class="hidden" id="free-share-box" style="text-align:left; background:rgba(37,99,235,.06); border:1px solid var(--border); border-radius:var(--r-md); padding:var(--space-4); margin-top:var(--space-6);">
+        <h3 style="font-size:1rem;">🎁 รับสิทธิ์ใช้งาน TH-TEACHERS ฟรี</h3>
+        <p class="muted mt-2" style="font-size:.9rem;">ทำ 2 ขั้นตอนนี้เพื่อรับสิทธิ์การใช้งานเว็บไซต์ TH-TEACHERS (แหล่งรวมเครื่องมือครู):</p>
+        <ol style="margin:12px 0 0; padding-left:20px; display:grid; gap:10px; font-size:.9rem;">
+          <li>แชร์โพสต์นี้เป็นสาธารณะ:
+            <a href="https://www.facebook.com/share/p/195yPeacaa/" target="_blank" rel="noopener" class="btn btn-outline btn-sm mt-2" style="display:inline-flex;">📘 เปิดโพสต์เพื่อแชร์</a>
+          </li>
+          <li>แจ้งเลขทะเบียน (<strong id="free-share-regid"></strong>) พร้อมภาพหน้าจอที่แชร์แล้ว ไปที่ LINE OA:
+            <a href="https://lin.ee/n4jAFM8" target="_blank" rel="noopener" class="btn btn-primary btn-sm mt-2" style="display:inline-flex;">💬 แจ้งทาง LINE OA</a>
+          </li>
+        </ol>
+      </div>
+
       <div class="mt-6" style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
         <a href="status.html" class="btn btn-outline">ตรวจสอบสถานะ</a>
         <a href="index.html" class="btn btn-ghost">กลับหน้าแรก</a>
@@ -218,7 +349,18 @@
   <button class="btn btn-primary btn-sm" id="sticky-continue">ดำเนินการต่อ</button>
 </div>
 
+<!-- Loading overlay ระหว่างส่งข้อมูล (กันผู้ใช้ปิดหน้าจอกลางคัน) -->
+<div class="loading-overlay" id="loading-overlay" role="alertdialog" aria-live="assertive" aria-hidden="true">
+  <div class="loading-box">
+    <div class="loading-spinner"></div>
+    <h3 id="loading-title">กำลังดำเนินการ...</h3>
+    <p class="muted" id="loading-sub">กำลังส่งข้อมูลการสมัคร</p>
+    <p class="loading-warn">⚠️ กรุณาอย่าปิดหรือออกจากหน้านี้ จนกว่าจะดำเนินการเสร็จ</p>
+  </div>
+</div>
+
 <script src="js/vendor/qrcode.min.js"></script>
+<script type="module" src="js/analytics.js"></script>
 <script type="module" src="js/register.js"></script>
 </body>
 </html>

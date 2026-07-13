@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Admin Dashboard</title>
 <meta name="robots" content="noindex, nofollow" />
-<link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+<link rel="icon" type="image/png" href="../images/logo.png" />
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/styles.css" />
 </head>
@@ -13,7 +13,7 @@
 
 <header class="site-header">
   <div class="container inner">
-    <div class="brand"><span class="logo">ศ</span><span>Admin Dashboard</span></div>
+    <div class="brand"><img class="logo" src="../images/logo.png" alt="โลโก้" /><span>Admin Dashboard</span></div>
     <div style="display:flex; align-items:center; gap:12px;">
       <span class="muted" id="admin-email" style="font-size:.85rem;"></span>
       <button class="btn btn-ghost btn-sm" id="logout-btn">ออกจากระบบ</button>
@@ -28,8 +28,62 @@
     <div class="card stat-card"><div class="num" id="stat-free">-</div><div class="lbl">Free</div></div>
     <div class="card stat-card"><div class="num" id="stat-premium">-</div><div class="lbl">Premium</div></div>
     <div class="card stat-card"><div class="num" id="stat-vip">-</div><div class="lbl">VIP</div></div>
+    <div class="card stat-card"><div class="num" id="stat-bundle">-</div><div class="lbl">Premium+VIP</div></div>
     <div class="card stat-card"><div class="num" id="stat-pending">-</div><div class="lbl">รอตรวจสอบ</div></div>
     <div class="card stat-card"><div class="num" id="stat-approved">-</div><div class="lbl">อนุมัติแล้ว</div></div>
+    <div class="card stat-card"><div class="num" id="stat-rejected">-</div><div class="lbl">ไม่อนุมัติ</div></div>
+  </div>
+
+  <h3 style="margin:24px 0 12px;">📊 รายได้และการวิเคราะห์</h3>
+  <div class="stat-grid">
+    <div class="card stat-card"><div class="num" id="rev-confirmed" style="color:var(--success);">-</div><div class="lbl">รายได้ยืนยันแล้ว<br>(อนุมัติ)</div></div>
+    <div class="card stat-card"><div class="num" id="rev-pending" style="color:var(--warning);">-</div><div class="lbl">รายได้รอตรวจสอบ</div></div>
+    <div class="card stat-card"><div class="num" id="rev-total">-</div><div class="lbl">รายได้รวมทั้งหมด<br>(คาดการณ์)</div></div>
+    <div class="card stat-card"><div class="num" id="rev-avg">-</div><div class="lbl">ค่าเฉลี่ยต่อคน<br>(เฉพาะชำระเงิน)</div></div>
+    <div class="card stat-card"><div class="num" id="stat-vip-used">-</div><div class="lbl">ใช้สิทธิ์ VIP เดิม</div></div>
+  </div>
+
+  <div class="card mt-6">
+    <h3 style="margin-bottom:12px;">รายได้แยกตามแพ็กเกจ (เฉพาะอนุมัติแล้ว)</h3>
+    <div id="rev-breakdown" style="display:grid; gap:10px;"></div>
+  </div>
+
+  <h3 style="margin:24px 0 12px;">👁️ สถิติการเข้าชมเว็บไซต์</h3>
+  <div class="stat-grid">
+    <div class="card stat-card"><div class="num" id="av-total">-</div><div class="lbl">เข้าชมทั้งหมด</div></div>
+    <div class="card stat-card"><div class="num" id="av-unique">-</div><div class="lbl">ผู้เข้าชม (Unique)</div></div>
+    <div class="card stat-card"><div class="num" id="av-today">-</div><div class="lbl">วันนี้</div></div>
+    <div class="card stat-card"><div class="num" id="av-7d">-</div><div class="lbl">7 วันย้อนหลัง</div></div>
+    <div class="card stat-card"><div class="num" id="av-avg-dur">-</div><div class="lbl">เวลาเฉลี่ย/หน้า</div></div>
+    <div class="card stat-card"><div class="num" id="av-bounce">-</div><div class="lbl">Bounce Rate</div></div>
+  </div>
+
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:var(--space-4); margin-top:var(--space-4);">
+    <div class="card">
+      <h3 style="margin-bottom:12px;">📄 หน้าที่มีผู้เข้าชมมากสุด</h3>
+      <div id="av-pages" style="display:grid; gap:8px;"></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:12px;">📱 อุปกรณ์</h3>
+      <div id="av-devices" style="display:grid; gap:8px;"></div>
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:var(--space-4); margin-top:var(--space-4);">
+    <div class="card">
+      <h3 style="margin-bottom:12px;">🔗 แหล่งที่มา (Referrer)</h3>
+      <div id="av-referrers" style="display:grid; gap:8px;"></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:12px;">📈 เข้าชมรายวัน (7 วันล่าสุด)</h3>
+      <div id="av-daily" style="display:grid; gap:6px;"></div>
+    </div>
+  </div>
+
+  <div class="card mt-4">
+    <h3 style="margin-bottom:12px;">🕐 ช่วงเวลาที่เข้าชมมากที่สุด</h3>
+    <div id="av-hours" style="display:flex; gap:2px; align-items:flex-end; height:100px;"></div>
+    <div id="av-hours-labels" style="display:flex; gap:2px; font-size:.65rem; color:var(--text-secondary); margin-top:4px;"></div>
   </div>
 
   <div class="card mt-6">
@@ -46,6 +100,7 @@
       <span class="chip" data-filter="free">Free</span>
       <span class="chip" data-filter="premium">Premium</span>
       <span class="chip" data-filter="vip">VIP</span>
+      <span class="chip" data-filter="bundle">Premium+VIP</span>
       <span class="chip" data-filter="Pending">รอตรวจสอบ</span>
       <span class="chip" data-filter="Approved">อนุมัติแล้ว</span>
       <span class="chip" data-filter="Rejected">ไม่อนุมัติ</span>
@@ -87,10 +142,29 @@
       <textarea class="input" id="modal-remark" rows="2"></textarea>
     </div>
 
-    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;" id="modal-actions-view">
       <button class="btn btn-success" id="modal-approve">✓ อนุมัติ</button>
       <button class="btn btn-danger" id="modal-reject">✕ ไม่อนุมัติ</button>
       <button class="btn btn-outline" id="modal-save-remark">บันทึกหมายเหตุ</button>
+      <button class="btn btn-ghost" id="modal-edit">✏️ แก้ไขข้อมูล</button>
+      <button class="btn btn-ghost" id="modal-delete" style="color:var(--danger); margin-left:auto;">🗑️ ลบข้อมูล</button>
+    </div>
+    <div style="display:none; gap:10px; flex-wrap:wrap; margin-top:12px;" id="modal-actions-edit">
+      <button class="btn btn-primary" id="modal-save-edit"><span id="modal-save-edit-label">💾 บันทึกการแก้ไข</span></button>
+      <button class="btn btn-ghost" id="modal-cancel-edit">ยกเลิก</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Delete Dialog (ไม่ใช้ window.confirm เพราะเบราว์เซอร์ในแอป เช่น LINE/Facebook มักบล็อก) -->
+<div class="modal-backdrop" id="confirm-delete-modal">
+  <div class="modal" style="max-width:420px;">
+    <h3 style="color:var(--danger);">⚠️ ยืนยันการลบข้อมูล</h3>
+    <div id="confirm-delete-body" class="mt-4" style="display:grid; gap:6px;"></div>
+    <p class="mt-4" style="font-weight:600;">การลบไม่สามารถกู้คืนได้ และเบอร์นี้จะสมัครใหม่ได้อีกครั้ง</p>
+    <div style="display:flex; gap:10px; margin-top:16px;">
+      <button class="btn btn-danger" id="confirm-delete-yes"><span id="confirm-delete-label">ยืนยันลบ</span></button>
+      <button class="btn btn-ghost" id="confirm-delete-no">ยกเลิก</button>
     </div>
   </div>
 </div>

@@ -9,7 +9,7 @@ const btn = document.querySelector("#login-btn");
 
 // ถ้า login ค้างอยู่แล้ว ไปหน้า dashboard ทันที
 onAuthStateChanged(auth, (user) => {
-  if (user) window.location.href = "dashboard.html";
+  if (user) window.location.href = "/admin/dashboard.html";
 });
 
 form.addEventListener("submit", async (e) => {
@@ -23,7 +23,7 @@ form.addEventListener("submit", async (e) => {
 
   try {
     await signInWithEmailAndPassword(auth, email, password);
-    window.location.href = "dashboard.html";
+    window.location.href = "/admin/dashboard.html";
   } catch (err) {
     errorEl.textContent = "อีเมลหรือรหัสผ่านไม่ถูกต้อง";
     btn.disabled = false;

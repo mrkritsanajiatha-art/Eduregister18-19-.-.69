@@ -11,8 +11,8 @@ service cloud.firestore {
     // ─────────────────────────────────────────────────────────────
     match /registrations/{phone} {
 
-      // เฉพาะแอดมินที่อยู่ใน allowlist เท่านั้น อ่านทั้งหมด (get + list) / แก้ไข / ลบได้
-      allow read, update, delete: if isAdmin();
+      // เฉพาะแอดมินที่อยู่ใน allowlist เท่านั้น อ่านทั้งหมด (get + list) / ลบ / แก้ไขได้ทุก field
+      allow read, delete: if isAdmin();
 
       // ผู้สมัคร (ไม่ต้อง login) ค้นหาสถานะได้ทีละเอกสารเมื่อรู้เบอร์ตรงกันเท่านั้น
       allow get: if phone == resource.data.phone;
@@ -21,8 +21,13 @@ service cloud.firestore {
       allow list: if false;
 
       // สมัครใหม่ได้ก็ต่อเมื่อ doc id ตรงกับ phone ในข้อมูล และยังไม่มีการสมัครเบอร์นี้มาก่อน
-      // (ถ้ามีอยู่แล้ว operation จะถูกจัดเป็น "update" ซึ่งต้อง login เท่านั้น ⇒ กันเบอร์ซ้ำในตัว)
+      // (ถ้ามีอยู่แล้ว operation จะถูกจัดเป็น "update" ซึ่งต้องผ่านเงื่อนไข update ด้านล่าง ⇒ กันเบอร์ซ้ำในตัว)
       allow create: if phone == request.resource.data.phone && isValidRegistration();
+
+      // แอดมินแก้ไขได้ทุกอย่าง / ผู้สมัครแก้ไขข้อมูลตัวเองได้แบบจำกัด
+      // เงื่อนไขผู้สมัคร: doc id = เบอร์เดิม, ห้ามเปลี่ยน registerId/phone/registerDate,
+      // และต้องรีเซ็ตสถานะเป็น "รอตรวจสอบ" เสมอ ⇒ ทุกการแก้ไขต้องให้แอดมินอนุมัติใหม่
+      allow update: if isAdmin() || isValidSelfEdit();
     }
 
     // ─────────────────────────────────────────────────────────────
@@ -43,6 +48,16 @@ service cloud.firestore {
       allow read: if isAdmin();
       allow create: if isAdmin();
       allow update, delete: if false;
+    }
+
+    // ─────────────────────────────────────────────────────────────
+    // pageViews : สถิติการเข้าชมเว็บ (analytics)
+    // ─────────────────────────────────────────────────────────────
+    match /pageViews/{viewId} {
+      allow read: if isAdmin();
+      allow create: if true;
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['durationSec']);
+      allow delete: if isAdmin();
     }
 
     // ─────────────────────────────────────────────────────────────
@@ -70,7 +85,21 @@ service cloud.firestore {
       && d.firstName is string && d.firstName.size() > 0
       && d.lastName is string && d.lastName.size() > 0
       && d.email is string && d.email.matches('^[^@]+@[^@]+\\.[^@]+$')
-      && d.package in ['free', 'premium', 'vip']
+      && d.package in ['free', 'premium', 'vip', 'bundle']
       && d.pdpa == true;
+  }
+
+  // ผู้สมัคร (ไม่ login) แก้ไขข้อมูลของตัวเองได้ โดยมีข้อจำกัดเพื่อความปลอดภัย:
+  // - แก้ได้เฉพาะเอกสารของเบอร์ตัวเอง (doc id = phone) และห้ามเปลี่ยนค่า key หลัก
+  // - บังคับ verifyStatus = 'Pending' ทุกครั้ง ⇒ แก้แล้วต้องรอแอดมินอนุมัติใหม่เสมอ
+  // - ข้อมูลใหม่ต้องผ่าน validation พื้นฐานเหมือนตอนสมัคร
+  function isValidSelfEdit() {
+    let nu = request.resource.data;
+    let old = resource.data;
+    return isValidRegistration()
+      && nu.phone == old.phone
+      && nu.registerId == old.registerId
+      && nu.registerDate == old.registerDate
+      && nu.verifyStatus == 'Pending';
   }
 }
