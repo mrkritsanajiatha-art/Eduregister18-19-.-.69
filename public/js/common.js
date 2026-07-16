@@ -11,7 +11,7 @@ export const PACKAGES = {
 };
 
 export const PAYMENT = {
-  scbAccount: "4-1016-8624-0",
+  scbAccount: "4101686240",
   scbName: "สมาพันธ์แพลตฟอร์มการศึกษาและอาชีพแห่งประเทศไทย",
   promptpay: "0626078601",
 };

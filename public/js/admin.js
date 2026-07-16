@@ -188,7 +188,7 @@ function renderAnalytics(views) {
   const pageCounts = {};
   views.forEach((v) => { const p = v.page || "unknown"; pageCounts[p] = (pageCounts[p] || 0) + 1; });
   const pagesSorted = Object.entries(pageCounts).sort((a, b) => b[1] - a[1]).slice(0, 8);
-  const pageNames = { "/index.html": "หน้าแรก", "/register.html": "สมัครอบรม", "/status.html": "ตรวจสอบสถานะ", "/contact.html": "ติดต่อเรา", "/": "หน้าแรก" };
+  const pageNames = { "/home.html": "หน้าแรก", "/register.html": "สมัครอบรม", "/status.html": "ตรวจสอบสถานะ", "/contact.html": "ติดต่อเรา", "/index.html": "หน้าเข้าเว็บ (เด้งไปสมัคร)", "/": "หน้าเข้าเว็บ (เด้งไปสมัคร)" };
   document.querySelector("#av-pages").innerHTML = pagesSorted.map(([p, c]) =>
     barRow(pageNames[p] || p, c, total)
   ).join("");

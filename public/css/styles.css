@@ -114,7 +114,9 @@ h3 { font-size: 1.25rem; }
 }
 .btn-header-cta:hover:not(:disabled) { box-shadow: 0 6px 18px rgba(37, 99, 235, .4); }
 @media (max-width: 640px) {
-  .btn-header-cta { padding: 9px 14px; font-size: .85rem; }
+  .btn-header-cta { padding: 9px 14px; font-size: .85rem; white-space: nowrap; }
+  /* จอแคบ: เหลือเฉพาะโลโก้ ชื่อเต็มยาวเกินจนตกบรรทัดไปเบียดปุ่มในหัวเว็บ */
+  .brand span { display: none; }
 }
 .nav-toggle {
   display: none; cursor: pointer; padding: 0;
