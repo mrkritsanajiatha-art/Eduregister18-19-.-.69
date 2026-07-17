@@ -1,6 +1,7 @@
 import { PACKAGES, PAYMENT, priceOf, formatBaht, toast, validators, initNav, makeKeyboardClickable, initCardMoreToggles } from "./common.js";
 import { validateFile, uploadSlip } from "./upload.service.js";
 import { createRegistration } from "./registration.service.js";
+import { notifyNewRegistration } from "./notify.service.js";
 import { searchVip, confirmVip, VIP_MIN_QUERY_LENGTH } from "./vip.service.js";
 import { generatePromptPayPayload } from "./promptpay.js";
 
@@ -511,6 +512,18 @@ $("#submit-btn").addEventListener("click", async () => {
 
     setLoadingStage("กำลังบันทึกข้อมูล", "เกือบเสร็จแล้ว...");
     const result = await createRegistration(payload);
+
+    // แจ้งเตือนแอดมินทาง LINE — ไม่ await เพราะผู้สมัครไม่ควรต้องรอ
+    // และถ้า LINE ล่มก็ต้องไม่ทำให้หน้าสมัครค้างหรือขึ้น error
+    notifyNewRegistration({
+      registerId: result.registerId,
+      name: `${payload.title || ""}${payload.firstName} ${payload.lastName}`.trim(),
+      package: PACKAGES[state.package].name,
+      vip: state.vip,
+      amount: formatBaht(priceOf(state.package, state.vip)),
+      phone: payload.phone,
+      slipUrl: payload.slipUrl,
+    });
 
     submitting = false;
     localStorage.removeItem(AUTOSAVE_KEY);

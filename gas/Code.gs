@@ -54,6 +54,9 @@ function doPost(e) {
     if (body.action === 'vipConfirm') {
       return handleVipConfirm_(body);
     }
+    if (body.action === 'notifyLine') {
+      return handleNotifyLine_(body);
+    }
 
     return jsonResponse_({ success: false, message: 'Unknown action' });
   } catch (err) {
@@ -221,6 +224,79 @@ function handleVipConfirm_(body) {
   } finally {
     lock.releaseLock();
   }
+}
+
+// ─────────────────────────────────────────────────────────────
+// LINE: แจ้งเตือนแอดมินเมื่อมีผู้สมัครใหม่ (Messaging API — push)
+// ---------------------------------------------------------------------
+// ตั้งค่าที่ Project Settings → Script Properties
+//   LINE_TOKEN = Channel access token (long-lived) จาก LINE Developers
+//                → เลือก Provider → ช่อง Messaging API ของ OA → แท็บ
+//                  "Messaging API" → Channel access token → Issue
+//   LINE_TO    = User ID ของคนที่จะรับแจ้งเตือน (ตัวขึ้นต้นด้วย U…)
+//                → แท็บ "Basic settings" → หัวข้อ "Your user ID"
+//                  (บัญชี LINE นั้นต้องเพิ่ม OA เป็นเพื่อนก่อน ไม่งั้นยิงไม่เข้า)
+//
+// หมายเหตุ: ข้อความประกอบขึ้นฝั่งนี้ทั้งหมด ฝั่งเว็บส่งมาแค่ค่าข้อมูล
+// เพื่อไม่ให้ใครยิง endpoint นี้แล้วสั่งส่งข้อความอะไรก็ได้เข้า LINE เรา
+// ─────────────────────────────────────────────────────────────
+function handleNotifyLine_(body) {
+  var props = PropertiesService.getScriptProperties();
+  var token = props.getProperty('LINE_TOKEN');
+  var to = props.getProperty('LINE_TO');
+
+  if (!token || !to) {
+    return jsonResponse_({ success: false, message: 'ยังไม่ได้ตั้งค่า LINE_TOKEN หรือ LINE_TO ใน Script Properties' });
+  }
+
+  var reg = body.reg || {};
+  var lines = [
+    '🔔 มีผู้สมัครใหม่',
+    '───────────────',
+    '👤 ' + clip_(reg.name, 80),
+    '📦 ' + clip_(reg.package, 40) + (reg.vip ? ' (VIP)' : ''),
+    '💰 ' + clip_(reg.amount, 20),
+    '📞 ' + clip_(reg.phone, 20),
+  ];
+  if (reg.registerId) lines.push('🆔 ' + clip_(reg.registerId, 40));
+  if (reg.slipUrl) lines.push('🧾 สลิป: ' + clip_(reg.slipUrl, 200));
+  lines.push('🕒 ' + Utilities.formatDate(new Date(), 'Asia/Bangkok', 'd/M/yyyy HH:mm น.'));
+
+  var res = UrlFetchApp.fetch('https://api.line.me/v2/bot/message/push', {
+    method: 'post',
+    contentType: 'application/json',
+    headers: { Authorization: 'Bearer ' + token },
+    payload: JSON.stringify({
+      to: to,
+      messages: [{ type: 'text', text: lines.join('\n') }],
+    }),
+    muteHttpExceptions: true,
+  });
+
+  var code = res.getResponseCode();
+  if (code !== 200) {
+    logError_('notifyLine', 'HTTP ' + code + ' ' + res.getContentText());
+    return jsonResponse_({ success: false, message: 'LINE ตอบกลับ HTTP ' + code });
+  }
+
+  logEvent_('NotifyLine', reg.phone || '', 'ok');
+  return jsonResponse_({ success: true });
+}
+
+/**
+ * ⚙️ รันฟังก์ชันนี้เพื่อทดสอบว่าตั้งค่า LINE ถูกต้องแล้ว
+ * ถ้าตั้งค่าครบ จะมีข้อความทดสอบเด้งเข้า LINE ทันที
+ */
+function test_lineNotify() {
+  var out = handleNotifyLine_({
+    reg: { name: 'ทดสอบระบบ', package: 'Premium', amount: '599 บาท', phone: '0800000000', registerId: 'TEST-001' },
+  });
+  Logger.log(out.getContent());
+}
+
+function clip_(value, max) {
+  var s = String(value == null ? '-' : value);
+  return s.length > max ? s.slice(0, max) + '…' : s;
 }
 
 function getVipSheet_() {
