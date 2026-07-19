@@ -485,32 +485,49 @@ function renderAdminEdit() {
 document.querySelector("#modal-edit").addEventListener("click", renderAdminEdit);
 document.querySelector("#modal-cancel-edit").addEventListener("click", () => openDetail(currentDetailRow._docId));
 
+// Firestore: updateDoc จะ resolve เมื่อเซิร์ฟเวอร์ ack เท่านั้น ถ้าเน็ตหลุด
+// มันจะค้างเงียบ ๆ ไม่ reject ⇒ ครอบ timeout ให้กลายเป็น error ที่อ่านออก
+function withTimeout(promise, ms = 15000) {
+  return Promise.race([
+    promise,
+    new Promise((_, reject) =>
+      setTimeout(() => reject(new Error("เชื่อมต่อฐานข้อมูลไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่")), ms)
+    ),
+  ]);
+}
+
 document.querySelector("#modal-save-edit").addEventListener("click", async () => {
   if (!currentDetailRow) return;
-  const val = (id) => document.querySelector("#" + id).value.trim();
+  // ใช้ ?? "" กันกรณีช่องใดหายไปจากฟอร์ม — ไม่งั้น querySelector คืน null
+  // แล้ว .value โยน TypeError ทำให้ปุ่มค้างหมุนโดยไม่มีข้อความบอกสาเหตุ
+  const val = (id) => document.querySelector("#" + id)?.value.trim() ?? "";
   const btn = document.querySelector("#modal-save-edit");
   const label = document.querySelector("#modal-save-edit-label");
   btn.disabled = true;
   label.innerHTML = `<span class="spinner"></span> กำลังบันทึก...`;
 
-  const patch = {
-    title: val("a-title"), firstName: val("a-firstName"), lastName: val("a-lastName"),
-    email: val("a-email"), package: val("a-package"),
-    vip: document.querySelector("#a-vip").checked,
-    vipConfirmedName: val("a-vipConfirmedName"),
-    paymentStatus: val("a-paymentStatus"), verifyStatus: val("a-verifyStatus"),
-    newsSource: val("a-newsSource"), facebookName: val("a-facebookName"),
-    expectation: val("a-expectation"),
-  };
-
   try {
-    await updateDoc(doc(db, "registrations", currentDetailRow._docId), patch);
+    // สร้าง patch ในนี้ เพื่อให้ error ตอนอ่านค่าจากฟอร์มตกเข้า catch ด้วย
+    const patch = {
+      title: val("a-title"), firstName: val("a-firstName"), lastName: val("a-lastName"),
+      email: val("a-email"), package: val("a-package"),
+      vip: document.querySelector("#a-vip")?.checked ?? false,
+      vipConfirmedName: val("a-vipConfirmedName"),
+      paymentStatus: val("a-paymentStatus"), verifyStatus: val("a-verifyStatus"),
+      newsSource: val("a-newsSource"), facebookName: val("a-facebookName"),
+      expectation: val("a-expectation"),
+    };
+
+    await withTimeout(updateDoc(doc(db, "registrations", currentDetailRow._docId), patch));
     await writeAuditLog("EditAll", currentDetailRow.registerId, `แก้ไขข้อมูลโดยแอดมิน`);
     toast("บันทึกการแก้ไขเรียบร้อย", "success");
     modal.classList.remove("open");
     loadData();
   } catch (err) {
-    toast("เกิดข้อผิดพลาด: " + err.message, "error");
+    console.error("[modal-save-edit] บันทึกไม่สำเร็จ:", err);
+    toast("เกิดข้อผิดพลาด: " + (err?.message || err), "error");
+  } finally {
+    // คืนสภาพปุ่มเสมอ ไม่ว่าจะสำเร็จหรือพลาด — กันปุ่มค้าง "กำลังบันทึก..."
     btn.disabled = false;
     label.textContent = "💾 บันทึกการแก้ไข";
   }
