@@ -449,6 +449,14 @@ function renderAdminEdit() {
         ${["free", "premium", "vip", "bundle"].map((p) => `<option value="${p}" ${r.package === p ? "selected" : ""}>${PACKAGES[p].name}</option>`).join("")}
       </select>
     </div>
+    <div class="form-group" style="margin-bottom:10px;">
+      <label style="display:flex; align-items:center; gap:8px; font-size:.85rem; cursor:pointer;">
+        <input type="checkbox" id="a-vip" style="width:18px;height:18px;" ${r.vip ? "checked" : ""} />
+        <span>สมาชิกเดิม (VIP) — Premium ราคา ${formatBaht(PACKAGES.premium.vipPrice)} แทน ${formatBaht(PACKAGES.premium.price)}</span>
+      </label>
+      <p class="muted" style="font-size:.78rem; margin:4px 0 0 26px;">ติ๊กให้สิทธิ์ได้เองโดยไม่ต้องค้นรายชื่อ (มีผลกับแพ็กเกจ Premium เท่านั้น)</p>
+    </div>
+    ${inputRow("ชื่อในทะเบียน VIP", "a-vipConfirmedName", r.vipConfirmedName)}
     <div class="form-row">
       <div class="form-group" style="margin-bottom:10px;">
         <label style="font-size:.85rem;">สถานะชำระเงิน</label>
@@ -488,6 +496,8 @@ document.querySelector("#modal-save-edit").addEventListener("click", async () =>
   const patch = {
     title: val("a-title"), firstName: val("a-firstName"), lastName: val("a-lastName"),
     email: val("a-email"), package: val("a-package"),
+    vip: document.querySelector("#a-vip").checked,
+    vipConfirmedName: val("a-vipConfirmedName"),
     paymentStatus: val("a-paymentStatus"), verifyStatus: val("a-verifyStatus"),
     newsSource: val("a-newsSource"), facebookName: val("a-facebookName"),
     expectation: val("a-expectation"),
