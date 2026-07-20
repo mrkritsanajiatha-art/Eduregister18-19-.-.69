@@ -11,6 +11,19 @@
       "rewrites": [],
       "cleanUrls": true,
       "trailingSlash": false,
+      "_comment": "โดเมนนี้เป็น default site ของโปรเจ็ค Firebase ไม่อนุญาตให้ลบทิ้ง จึงส่งต่อทุก path ไปโดเมนหลักด้วย 301 แทน เพื่อรวมสัญญาณ SEO ไว้ที่เดียวและกันไม่ให้ Google ไล่เก็บข้อมูลซ้ำสองรอบ ลิงก์เก่าที่เคยแจกไปแล้วยังใช้ได้ปกติ (path /__/* ของ Firebase Auth เป็น reserved namespace ที่ redirect ทับไม่ได้ ระบบล็อกอินจึงไม่กระทบ)",
+      "redirects": [
+        {
+          "source": "/",
+          "destination": "https://eduplatformth-register.web.app/",
+          "type": 301
+        },
+        {
+          "source": "/:path*",
+          "destination": "https://eduplatformth-register.web.app/:path",
+          "type": 301
+        }
+      ],
       "headers": [
         {
           "source": "**",
