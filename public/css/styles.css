@@ -201,6 +201,21 @@ h3 { font-size: 1.25rem; }
 }
 .pricing-card.selected .select-mark { display: grid; }
 
+.pricing-card.pkg-closed {
+  cursor: not-allowed; filter: grayscale(65%); opacity: .55;
+  pointer-events: none;
+}
+.pricing-card.pkg-closed:hover { transform: none; box-shadow: none; }
+.pkg-closed-banner {
+  position: absolute; inset: 0; z-index: 2;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  background: rgba(0,0,0,.06); border-radius: inherit;
+}
+.pkg-closed-banner span {
+  background: var(--danger); color: #fff; font-weight: 800; font-size: .92rem;
+  padding: 8px 16px; border-radius: 999px; box-shadow: var(--shadow-soft);
+}
+
 .card-more-toggle {
   display: flex; align-items: center; justify-content: center; gap: 4px;
   width: 100%; background: none; border: none; cursor: pointer;

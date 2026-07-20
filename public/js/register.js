@@ -8,6 +8,11 @@ import { generatePromptPayPayload } from "./promptpay.js";
 initNav();
 initCardMoreToggles();
 
+// ─── ปิดรับสมัครแพ็กเกจ Free ─────────────────────────────────
+// เวลาไทย 22 ก.ค. 2569 21:00 น. = 14:00 UTC (ไทย +7)
+const FREE_CLOSE_AT = new Date("2026-07-22T14:00:00Z");
+function isFreeClosed() { return Date.now() >= FREE_CLOSE_AT.getTime(); }
+
 // ─── State ────────────────────────────────────────────────────
 const state = {
   step: 1,
@@ -44,6 +49,12 @@ const stickySummary = $("#sticky-summary");
 function $(sel) { return document.querySelector(sel); }
 function $$(sel) { return document.querySelectorAll(sel); }
 
+// ปิดรับ Free แล้ว แต่ผู้ใช้ที่มี draft เก่าหรือ ?package=free ค้างอยู่
+// ต้องไม่ให้ไปสมัคร Free ได้อีก ⇒ สลับให้ไปที่ Premium แทนแบบเงียบ ๆ
+if (isFreeClosed() && state.package === "free") {
+  state.package = "premium";
+}
+
 // ─── Step navigation ──────────────────────────────────────────
 function goToStep(n) {
   state.step = n;
@@ -68,9 +79,29 @@ function renderPackageSelection() {
     card.classList.toggle("selected", isSelected);
     card.setAttribute("aria-pressed", String(isSelected));
   });
+  renderFreeClosedBanner();
   renderVipBox();
   updatePremiumPriceDisplay();
   updateStickySummary();
+}
+
+// การ์ด Free ยังอยู่เหมือนเดิม แค่ทึบเทาและกดเลือกไม่ได้ + ข้อความแดงกำกับ
+function renderFreeClosedBanner() {
+  const freeCard = $('.pricing-card[data-pkg="free"]');
+  if (!freeCard) return;
+  const closed = isFreeClosed();
+  freeCard.classList.toggle("pkg-closed", closed);
+  freeCard.setAttribute("aria-disabled", String(closed));
+
+  let banner = freeCard.querySelector(".pkg-closed-banner");
+  if (closed && !banner) {
+    banner = document.createElement("div");
+    banner.className = "pkg-closed-banner";
+    banner.innerHTML = `<span>หมดเขตรับสมัครรูปแบบฟรี</span>`;
+    freeCard.appendChild(banner);
+  } else if (!closed && banner) {
+    banner.remove();
+  }
 }
 
 function updatePremiumPriceDisplay() {
@@ -91,6 +122,8 @@ function updateStickySummary() {
 $$(".pricing-card").forEach((card) => {
   makeKeyboardClickable(card);
   card.addEventListener("click", () => {
+    // กันไว้อีกชั้นนอกจาก CSS pointer-events:none เผื่อคีย์บอร์ด/สคริปต์อื่นเรียก click ตรง ๆ
+    if (card.dataset.pkg === "free" && isFreeClosed()) return;
     state.package = card.dataset.pkg;
     renderPackageSelection();
   });
