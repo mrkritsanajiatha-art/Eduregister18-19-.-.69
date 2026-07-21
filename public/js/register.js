@@ -13,6 +13,15 @@ initCardMoreToggles();
 const FREE_CLOSE_AT = new Date("2026-07-22T14:00:00Z");
 function isFreeClosed() { return Date.now() >= FREE_CLOSE_AT.getTime(); }
 
+// สร้างข้อความวันหมดเขตจากค่าเดียวกับที่ใช้ตัดสินใจปิด เพื่อไม่ให้วันที่
+// ที่โชว์กับวันที่ที่ระบบใช้จริงเพี้ยนจากกันเวลาแก้กำหนดในอนาคต
+// บังคับ timeZone ไทย เพราะผู้ใช้ที่ตั้งเครื่องเป็นโซนอื่นต้องเห็นเวลาไทย
+const FREE_CLOSE_LABEL = FREE_CLOSE_AT.toLocaleString("th-TH", {
+  timeZone: "Asia/Bangkok",
+  day: "numeric", month: "long", year: "numeric",
+  hour: "2-digit", minute: "2-digit",
+});
+
 // ─── State ────────────────────────────────────────────────────
 const state = {
   step: 1,
@@ -85,7 +94,10 @@ function renderPackageSelection() {
   updateStickySummary();
 }
 
-// การ์ด Free ยังอยู่เหมือนเดิม แค่ทึบเทาและกดเลือกไม่ได้ + ข้อความแดงกำกับ
+// การ์ด Free มี 2 สถานะ:
+//   ยังไม่ถึงกำหนด → ป้ายแดงกระพริบเตือนวันหมดเขต (เลือกได้ปกติ)
+//   ถึงกำหนดแล้ว   → ทึบเทา กดไม่ได้ + ป้ายแดงคลุมว่าหมดเขตแล้ว
+// การ์ดยังอยู่ครบทั้งสองกรณี ไม่ถูกลบออกจากหน้า
 function renderFreeClosedBanner() {
   const freeCard = $('.pricing-card[data-pkg="free"]');
   if (!freeCard) return;
@@ -93,6 +105,7 @@ function renderFreeClosedBanner() {
   freeCard.classList.toggle("pkg-closed", closed);
   freeCard.setAttribute("aria-disabled", String(closed));
 
+  // ── ถึงกำหนดแล้ว: ป้ายคลุมทับ ──
   let banner = freeCard.querySelector(".pkg-closed-banner");
   if (closed && !banner) {
     banner = document.createElement("div");
@@ -101,6 +114,19 @@ function renderFreeClosedBanner() {
     freeCard.appendChild(banner);
   } else if (!closed && banner) {
     banner.remove();
+  }
+
+  // ── ยังไม่ถึงกำหนด: ป้ายเตือนวันหมดเขต วางใต้ราคาให้เห็นชัด ──
+  let warn = freeCard.querySelector(".free-deadline-warn");
+  if (!closed && !warn) {
+    warn = document.createElement("div");
+    warn.className = "free-deadline-warn";
+    // role=alert เพื่อให้โปรแกรมอ่านหน้าจอประกาศให้ผู้พิการทางสายตาทราบด้วย
+    warn.setAttribute("role", "alert");
+    warn.innerHTML = `⚠️ หมดเขตรับสมัครแพ็กเกจฟรี<br>${FREE_CLOSE_LABEL} น.`;
+    freeCard.querySelector(".price").insertAdjacentElement("afterend", warn);
+  } else if (closed && warn) {
+    warn.remove();
   }
 }
 

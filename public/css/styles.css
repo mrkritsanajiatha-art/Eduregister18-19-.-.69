@@ -201,6 +201,24 @@ h3 { font-size: 1.25rem; }
 }
 .pricing-card.selected .select-mark { display: grid; }
 
+/* ป้ายเตือนวันหมดเขตในการ์ด Free — แสดงก่อนถึงกำหนดเท่านั้น
+   จังหวะกระพริบตั้งไว้ 1.4 วิ/รอบ (ต่ำกว่า 3 ครั้ง/วินาที) เพื่อไม่ให้
+   เข้าข่ายความถี่ที่กระตุ้นอาการลมชักจากแสงวาบ และหรี่แค่ opacity
+   ไม่ใช่ดับสนิท ให้ยังอ่านออกตลอดเวลา */
+.free-deadline-warn {
+  background: rgba(239, 68, 68, .10);
+  border: 1.5px solid var(--danger);
+  color: var(--danger);
+  font-weight: 700; font-size: .86rem; line-height: 1.45; text-align: center;
+  padding: 9px 10px; border-radius: var(--r-md); margin-bottom: var(--space-3);
+  animation: deadline-blink 1.4s ease-in-out infinite;
+}
+@keyframes deadline-blink { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+/* เคารพการตั้งค่า "ลดการเคลื่อนไหว" ของเครื่องผู้ใช้ — ยังเห็นป้ายแดงแต่ไม่กระพริบ */
+@media (prefers-reduced-motion: reduce) {
+  .free-deadline-warn { animation: none; }
+}
+
 .pricing-card.pkg-closed {
   cursor: not-allowed; filter: grayscale(65%); opacity: .55;
   pointer-events: none;
