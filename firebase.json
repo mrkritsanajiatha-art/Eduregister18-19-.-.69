@@ -6,7 +6,9 @@
       "ignore": [
         "firebase.json",
         "**/.*",
-        "**/node_modules/**"
+        "**/node_modules/**",
+        "_headers",
+        "_redirects"
       ],
       "rewrites": [],
       "cleanUrls": true,
@@ -28,7 +30,10 @@
         {
           "source": "**",
           "headers": [
-            { "key": "Cache-Control", "value": "no-cache" }
+            {
+              "key": "Cache-Control",
+              "value": "no-cache"
+            }
           ]
         }
       ]
@@ -39,7 +44,9 @@
       "ignore": [
         "firebase.json",
         "**/.*",
-        "**/node_modules/**"
+        "**/node_modules/**",
+        "_headers",
+        "_redirects"
       ],
       "rewrites": [],
       "cleanUrls": true,
@@ -48,7 +55,10 @@
         {
           "source": "**",
           "headers": [
-            { "key": "Cache-Control", "value": "no-cache" }
+            {
+              "key": "Cache-Control",
+              "value": "no-cache"
+            }
           ]
         }
       ]

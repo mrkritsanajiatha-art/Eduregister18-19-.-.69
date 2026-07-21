@@ -1,0 +1,3 @@
+# สำหรับ Cloudflare Pages (ไฟล์นี้ถูกละเว้นโดย Firebase Hosting)
+# index.html เดิมเด้งไป register อยู่แล้วด้วย JS แต่ทำที่ระดับเซิร์ฟเวอร์เร็วกว่า
+/  /register  302

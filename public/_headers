@@ -1,0 +1,9 @@
+# สำหรับ Cloudflare Pages (ไฟล์นี้ถูกละเว้นโดย Firebase Hosting)
+# ให้ผลเหมือน headers ใน firebase.json คือไม่ให้เบราว์เซอร์ cache ค้าง
+# เวลาแก้เนื้อหาแล้วผู้ใช้จะเห็นของใหม่ทันที
+/*
+  Cache-Control: no-cache
+
+# ไฟล์ที่ไม่เปลี่ยนบ่อย ให้ cache ได้ยาว ลดโหลดและทำให้เว็บเร็วขึ้น
+/images/*
+  Cache-Control: public, max-age=604800
