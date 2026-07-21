@@ -35,8 +35,18 @@
               "value": "no-cache"
             }
           ]
+        },
+        {
+          "source": "**/*.@(png|jpg|jpeg|svg|webp|ico|gif)",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=604800"
+            }
+          ]
         }
-      ]
+      ],
+      "_comment_cache": "ไฟล์ทั่วไป (HTML/JS/CSS) ใช้ no-cache เพื่อให้แก้เนื้อหาแล้วผู้ใช้เห็นทันที ส่วนรูปภาพแทบไม่เปลี่ยน จึงให้ cache 7 วัน ลด bandwidth ของคนที่กลับมาซ้ำ (ถ้าเปลี่ยนรูปแล้วอยากให้เห็นทันที ให้เปลี่ยนชื่อไฟล์ด้วย)"
     },
     {
       "site": "eduplatformth-register",
@@ -60,8 +70,18 @@
               "value": "no-cache"
             }
           ]
+        },
+        {
+          "source": "**/*.@(png|jpg|jpeg|svg|webp|ico|gif)",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=604800"
+            }
+          ]
         }
-      ]
+      ],
+      "_comment_cache": "ไฟล์ทั่วไป (HTML/JS/CSS) ใช้ no-cache เพื่อให้แก้เนื้อหาแล้วผู้ใช้เห็นทันที ส่วนรูปภาพแทบไม่เปลี่ยน จึงให้ cache 7 วัน ลด bandwidth ของคนที่กลับมาซ้ำ (ถ้าเปลี่ยนรูปแล้วอยากให้เห็นทันที ให้เปลี่ยนชื่อไฟล์ด้วย)"
     }
   ],
   "firestore": {
